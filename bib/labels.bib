@@ -1,0 +1,151 @@
+@misc{baker2025a,
+  title = {Monitoring {{Reasoning Models}} for {{Misbehavior}} and the {{Risks}} of {{Promoting Obfuscation}}},
+  author = {Baker, Bowen and Huizinga, Joost and Gao, Leo and Dou, Zehao and Guan, Melody Y. and Madry, Aleksander and Zaremba, Wojciech and Pachocki, Jakub and Farhi, David},
+  year = 2025,
+  month = mar,
+  number = {arXiv:2503.11926},
+  eprint = {2503.11926},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2503.11926},
+  url = {http://arxiv.org/abs/2503.11926},
+  urldate = {2025-12-29},
+  abstract = {Mitigating reward hacking--where AI systems misbehave due to flaws or misspecifications in their learning objectives--remains a key challenge in constructing capable and aligned models. We show that we can monitor a frontier reasoning model, such as OpenAI o3-mini, for reward hacking in agentic coding environments by using another LLM that observes the model's chain-of-thought (CoT) reasoning. CoT monitoring can be far more effective than monitoring agent actions and outputs alone, and we further found that a LLM weaker than o3-mini, namely GPT-4o, can effectively monitor a stronger model. Because CoT monitors can be effective at detecting exploits, it is natural to ask whether those exploits can be suppressed by incorporating a CoT monitor directly into the agent's training objective. While we show that integrating CoT monitors into the reinforcement learning reward can indeed produce more capable and more aligned agents in the low optimization regime, we find that with too much optimization, agents learn obfuscated reward hacking, hiding their intent within the CoT while still exhibiting a significant rate of reward hacking. Because it is difficult to tell when CoTs have become obfuscated, it may be necessary to pay a monitorability tax by not applying strong optimization pressures directly to the chain-of-thought, ensuring that CoTs remain monitorable and useful for detecting misaligned behavior.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence},
+  file = {/Users/julianschulz/Zotero/storage/F6ACZ48Q/Baker et al. - 2025 - Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation.pdf;/Users/julianschulz/Zotero/storage/WWS4G9XC/2503.html}
+}
+
+@misc{emmons2025,
+  title = {When {{Chain}} of {{Thought}} Is {{Necessary}}, {{Language Models Struggle}} to {{Evade Monitors}}},
+  author = {Emmons, Scott and Jenner, Erik and Elson, David K. and Saurous, Rif A. and Rajamanoharan, Senthooran and Chen, Heng and Shafkat, Irhum and Shah, Rohin},
+  year = 2025,
+  month = jul,
+  number = {arXiv:2507.05246},
+  eprint = {2507.05246},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2507.05246},
+  url = {http://arxiv.org/abs/2507.05246},
+  urldate = {2025-12-29},
+  abstract = {While chain-of-thought (CoT) monitoring is an appealing AI safety defense, recent work on "unfaithfulness" has cast doubt on its reliability. These findings highlight an important failure mode, particularly when CoT acts as a post-hoc rationalization in applications like auditing for bias. However, for the distinct problem of runtime monitoring to prevent severe harm, we argue the key property is not faithfulness but monitorability. To this end, we introduce a conceptual framework distinguishing CoT-as-rationalization from CoT-as-computation. We expect that certain classes of severe harm will require complex, multi-step reasoning that necessitates CoT-as-computation. Replicating the experimental setups of prior work, we increase the difficulty of the bad behavior to enforce this necessity condition; this forces the model to expose its reasoning, making it monitorable. We then present methodology guidelines to stress-test CoT monitoring against deliberate evasion. Applying these guidelines, we find that models can learn to obscure their intentions, but only when given significant help, such as detailed human-written strategies or iterative optimization against the monitor. We conclude that, while not infallible, CoT monitoring offers a substantial layer of defense that requires active protection and continued stress-testing.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language},
+  file = {/Users/julianschulz/Zotero/storage/PLTRYE5W/Emmons et al. - 2025 - When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors.pdf;/Users/julianschulz/Zotero/storage/HJL5FG2Z/2507.html}
+}
+
+@misc{mathew2025,
+  title = {Hidden in {{Plain Text}}: {{Emergence}} \& {{Mitigation}} of {{Steganographic Collusion}} in {{LLMs}}},
+  shorttitle = {Hidden in {{Plain Text}}},
+  author = {Mathew, Yohan and Matthews, Ollie and McCarthy, Robert and Velja, Joan and de Witt, Christian Schroeder and Cope, Dylan and Schoots, Nandi},
+  year = 2025,
+  month = dec,
+  number = {arXiv:2410.03768},
+  eprint = {2410.03768},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2410.03768},
+  url = {http://arxiv.org/abs/2410.03768},
+  urldate = {2025-12-29},
+  abstract = {The rapid proliferation of frontier model agents promises significant societal advances but also raises concerns about systemic risks arising from unsafe interactions. Collusion to the disadvantage of others has been identified as a central form of undesirable agent cooperation. The use of information hiding (steganography) in agent communications could render such collusion practically undetectable. This underscores the need for investigations into the possibility of such behaviours emerging and the robustness corresponding countermeasures. To investigate this problem we design two approaches -- a gradient-based reinforcement learning (GBRL) method and an in-context reinforcement learning (ICRL) method -- for reliably eliciting sophisticated LLM-generated linguistic text steganography. We demonstrate, for the first time, that unintended steganographic collusion in LLMs can arise due to mispecified reward incentives during training. Additionally, we find that standard mitigations -- both passive oversight of model outputs and active mitigation through communication paraphrasing -- are not fully effective at preventing this steganographic communication. Our findings imply that (i) emergence of steganographic collusion is a plausible concern that should be monitored and researched, and (ii) preventing emergence may require innovation in mitigation techniques.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computation and Language,Computer Science - Cryptography and Security,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/45QRPZK3/Mathew et al. - 2025 - Hidden in Plain Text Emergence & Mitigation of Steganographic Collusion in LLMs.pdf;/Users/julianschulz/Zotero/storage/BFKTU8M4/2410.html}
+}
+
+@misc{motwani2025,
+  title = {Secret {{Collusion}} among {{AI Agents}}: {{Multi-Agent Deception}} via {{Steganography}}},
+  shorttitle = {Secret {{Collusion}} among {{AI Agents}}},
+  author = {Motwani, Sumeet Ramesh and Baranchuk, Mikhail and Strohmeier, Martin and Bolina, Vijay and Torr, Philip H. S. and Hammond, Lewis and de Witt, Christian Schroeder},
+  year = 2025,
+  month = jul,
+  number = {arXiv:2402.07510},
+  eprint = {2402.07510},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2402.07510},
+  url = {http://arxiv.org/abs/2402.07510},
+  urldate = {2025-12-30},
+  abstract = {Recent capability increases in large language models (LLMs) open up applications in which groups of communicating generative AI agents solve joint tasks. This poses privacy and security challenges concerning the unauthorised sharing of information, or other unwanted forms of agent coordination. Modern steganographic techniques could render such dynamics hard to detect. In this paper, we comprehensively formalise the problem of secret collusion in systems of generative AI agents by drawing on relevant concepts from both AI and security literature. We study incentives for the use of steganography, and propose a variety of mitigation measures. Our investigations result in a model evaluation framework that systematically tests capabilities required for various forms of secret collusion. We provide extensive empirical results across a range of contemporary LLMs. While the steganographic capabilities of current models remain limited, GPT-4 displays a capability jump suggesting the need for continuous monitoring of steganographic frontier model capabilities. We conclude by laying out a comprehensive research program to mitigate future risks of collusion between generative AI models.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Cryptography and Security},
+  file = {/Users/julianschulz/Zotero/storage/R92FT6MK/Motwani et al. - 2025 - Secret Collusion among AI Agents Multi-Agent Deception via Steganography.pdf;/Users/julianschulz/Zotero/storage/97I8STYM/2402.html}
+}
+
+@misc{norelli2025,
+  title = {{{LLMs}} Can Hide Text in Other Text of the Same Length.Ipynb},
+  author = {Norelli, Antonio and Bronstein, Michael},
+  year = 2025,
+  month = oct,
+  number = {arXiv:2510.20075},
+  eprint = {2510.20075},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2510.20075},
+  url = {http://arxiv.org/abs/2510.20075},
+  urldate = {2025-12-30},
+  abstract = {A meaningful text can be hidden inside another, completely different yet still coherent and plausible, text of the same length. For example, a tweet containing a harsh political critique could be embedded in a tweet that celebrates the same political leader, or an ordinary product review could conceal a secret manuscript. This uncanny state of affairs is now possible thanks to Large Language Models, and in this paper we present a simple and efficient protocol to achieve it. We show that even modest 8-billion-parameter open-source LLMs are sufficient to obtain high-quality results, and a message as long as this abstract can be encoded and decoded locally on a laptop in seconds. The existence of such a protocol demonstrates a radical decoupling of text from authorial intent, further eroding trust in written communication, already shaken by the rise of LLM chatbots. We illustrate this with a concrete scenario: a company could covertly deploy an unfiltered LLM by encoding its answers within the compliant responses of a safe model. This possibility raises urgent questions for AI safety and challenges our understanding of what it means for a Large Language Model to know something.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Cryptography and Security,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/79K2X3B4/Norelli and Bronstein - 2025 - LLMs can hide text in other text of the same length.ipynb.pdf;/Users/julianschulz/Zotero/storage/GZXX5BP9/2510.html}
+}
+
+@misc{roger2023a,
+  title = {Preventing {{Language Models From Hiding Their Reasoning}}},
+  author = {Roger, Fabien and Greenblatt, Ryan},
+  year = 2023,
+  month = oct,
+  number = {arXiv:2310.18512},
+  eprint = {2310.18512},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2310.18512},
+  url = {http://arxiv.org/abs/2310.18512},
+  urldate = {2025-12-30},
+  abstract = {Large language models (LLMs) often benefit from intermediate steps of reasoning to generate answers to complex problems. When these intermediate steps of reasoning are used to monitor the activity of the model, it is essential that this explicit reasoning is faithful, i.e. that it reflects what the model is actually reasoning about. In this work, we focus on one potential way intermediate steps of reasoning could be unfaithful: encoded reasoning, where an LLM could encode intermediate steps of reasoning in the generated text in a way that is not understandable to human readers. We show that language models can be trained to make use of encoded reasoning to get higher performance without the user understanding the intermediate steps of reasoning. We argue that, as language models get stronger, this behavior becomes more likely to appear naturally. Finally, we describe a methodology that enables the evaluation of defenses against encoded reasoning, and show that, under the right conditions, paraphrasing successfully prevents even the best encoding schemes we built from encoding more than 3 bits of information per KB of text.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/5PRIJI8N/Roger and Greenblatt - 2023 - Preventing Language Models From Hiding Their Reasoning.pdf;/Users/julianschulz/Zotero/storage/C3Q2AN3J/2310.html}
+}
+
+@misc{skaf2025b,
+  title = {Large Language Models Can Learn and Generalize Steganographic Chain-of-Thought under Process Supervision},
+  author = {Skaf, Joey and {Ibanez-Lissen}, Luis and McCarthy, Robert and Watts, Connor and Georgiv, Vasil and Whittingham, Hannes and {Gonzalez-Manzano}, Lorena and Lindner, David and Tice, Cameron and Young, Edward James and Radmard, Puria},
+  year = 2025,
+  month = dec,
+  number = {arXiv:2506.01926},
+  eprint = {2506.01926},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2506.01926},
+  url = {http://arxiv.org/abs/2506.01926},
+  urldate = {2025-12-29},
+  abstract = {Chain-of-thought (CoT) reasoning not only enhances large language model performance but also provides critical insights into decision-making processes, marking it as a useful tool for monitoring model intent and planning. However, recent works have shown that banning the mention of a specific example of reward hacking causes obfuscation of the undesired reasoning traces but the persistence of the undesired behavior, threatening the reliability of CoT monitoring. We provide an extension to these results with regard to the ability of models to learn a specific type of obfuscated reasoning: steganography. First, we show that penalizing the use of specific strings within load-bearing reasoning traces causes models to substitute alternative strings. Crucially, this does not alter the underlying method by which the model performs the task, demonstrating that the model can learn to steganographically encode its reasoning.We further demonstrate that models can generalize an encoding scheme. When the penalized strings belong to an overarching class, the model learns not only to substitute strings seen in training, but also develops a general encoding scheme for all members of the class which it can apply to held-out testing strings.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/6W8CB8V3/Skaf et al. - 2025 - Large language models can learn and generalize steganographic chain-of-thought under process supervi.pdf;/Users/julianschulz/Zotero/storage/3DH3RJAD/2506.html}
+}
+
+@misc{zolkowski2025a,
+  title = {Early {{Signs}} of {{Steganographic Capabilities}} in {{Frontier LLMs}}},
+  author = {Zolkowski, Artur and {Nishimura-Gasparian}, Kei and McCarthy, Robert and Zimmermann, Roland S. and Lindner, David},
+  year = 2025,
+  month = oct,
+  number = {arXiv:2507.02737},
+  eprint = {2507.02737},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2507.02737},
+  url = {http://arxiv.org/abs/2507.02737},
+  urldate = {2025-12-29},
+  abstract = {Monitoring Large Language Model (LLM) outputs is crucial for mitigating risks from misuse and misalignment. However, LLMs could evade monitoring through steganography: Encoding hidden information within seemingly benign generations. In this paper, we evaluate the steganography capabilities in frontier LLMs to better understand the risk they pose. We focus on two types of steganography: passing encoded messages and performing encoded reasoning. We find that current models are unable to encode short messages in their outputs without a monitor noticing under standard affordances. They can succeed, however, if given additional affordances like using an unmonitored scratchpad and coordinating on what encoding scheme to use. We additionally find early signs that models can perform basic encoded reasoning in a simple state-tracking problem. This includes some ability to reason with their own and pre-defined schemes, including encoding schemes such as Hexadecimal. Despite this, they can rarely hide reasoning subtly within a cover task to fool a monitor. Overall, our results indicate that current LLMs exhibit nascent steganographic capabilities. While these capabilities are likely insufficient to bypass well-designed monitors at present, this could change in the future.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Cryptography and Security,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/QWNKFRJ2/Zolkowski et al. - 2025 - Early Signs of Steganographic Capabilities in Frontier LLMs.pdf;/Users/julianschulz/Zotero/storage/EG9L59S8/2507.html}
+}
+
+
+% ===== AUTO-GENERATED LATEX LABELS =====
+% Generated on 2025-12-30 14:30:52
+% Total labels: 0
+
