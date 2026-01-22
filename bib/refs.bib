@@ -1,3 +1,49 @@
+@misc{arcuschin2025a,
+  title = {Chain-of-{{Thought Reasoning In The Wild Is Not Always Faithful}}},
+  author = {Arcuschin, Iv{\'a}n and Janiak, Jett and Krzyzanowski, Robert and Rajamanoharan, Senthooran and Nanda, Neel and Conmy, Arthur},
+  year = 2025,
+  month = mar,
+  number = {arXiv:2503.08679},
+  eprint = {2503.08679},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2503.08679},
+  abstract = {Chain-of-Thought (CoT) reasoning has significantly advanced state-of-the-art AI capabilities. However, recent studies have shown that CoT reasoning is not always faithful when models face an explicit bias in their prompts, i.e., the CoT can give an incorrect picture of how models arrive at conclusions. We go further and show that unfaithful CoT can also occur on realistic prompts with no artificial bias. We find that when separately presented with the questions "Is X bigger than Y?" and "Is Y bigger than X?", models sometimes produce superficially coherent arguments to justify systematically answering Yes to both questions or No to both questions, despite such responses being logically contradictory. We show preliminary evidence that this is due to models' implicit biases towards Yes or No, thus labeling this unfaithfulness as Implicit Post-Hoc Rationalization. Our results reveal that several production models exhibit surprisingly high rates of post-hoc rationalization in our settings: GPT-4o-mini (13\%) and Haiku 3.5 (7\%). While frontier models are more faithful, especially thinking ones, none are entirely faithful: Gemini 2.5 Flash (2.17\%), ChatGPT-4o (0.49\%), DeepSeek R1 (0.37\%), Gemini 2.5 Pro (0.14\%), and Sonnet 3.7 with thinking (0.04\%). We also investigate Unfaithful Illogical Shortcuts, where models use subtly illogical reasoning to try to make a speculative answer to hard maths problems seem rigorously proven. Our findings raise challenges for strategies for detecting undesired behavior in LLMs via the chain of thought.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/CTVAPNBA/2503_08679.pdf}
+}
+
+@article{arike2025,
+  title = {Hidden {{Reasoning}} in {{LLMs}}: {{A Taxonomy}}},
+  shorttitle = {Hidden {{Reasoning}} in {{LLMs}}},
+  author = {Arike, Rauno and Subramani, Rohan and Biswas, Shubhorup},
+  year = 2025,
+  month = aug,
+  url = {https://www.lesswrong.com/posts/ZrgFfeWuckpwK5Lyi/hidden-reasoning-in-llms-a-taxonomy},
+  urldate = {2025-09-01},
+  abstract = {Summary When discussing the possibility that LLMs will cease to reason in transparent natural language with other AI safety researchers, we have some\dots},
+  langid = {english},
+  file = {/Users/julianschulz/Zotero/storage/P68Y9DRQ/hidden-reasoning-in-llms-a-taxonomy.html}
+}
+
+@misc{arnav2025,
+  title = {{{CoT Red-Handed}}: {{Stress Testing Chain-of-Thought Monitoring}}},
+  shorttitle = {{{CoT Red-Handed}}},
+  author = {Arnav, Benjamin and {Bernabeu-P{\'e}rez}, Pablo and {Helm-Burger}, Nathan and Kostolansky, Tim and Whittingham, Hannes and Phuong, Mary},
+  year = 2025,
+  month = jun,
+  number = {arXiv:2505.23575},
+  eprint = {2505.23575},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2505.23575},
+  url = {http://arxiv.org/abs/2505.23575},
+  urldate = {2025-07-07},
+  abstract = {As AI models are deployed with increasing autonomy, it is important to ensure they do not take harmful actions unnoticed. As a potential mitigation, we investigate Chain-of-Thought (CoT) monitoring, wherein a weaker trusted monitor model continuously oversees the intermediate reasoning steps of a more powerful but untrusted model. We compare CoT monitoring to action-only monitoring, where only final outputs are reviewed, in a red-teaming setup where the untrusted model is instructed to pursue harmful side tasks while completing a coding problem. We find that CoT monitoring improves detection by up to 27 percentage points in scenarios where action-only monitoring fails to reliably identify sabotage. However, CoT traces can also contain misleading rationalizations that deceive the monitor, reducing performance in more obvious sabotage cases. To address this, we introduce a hybrid protocol that independently scores both reasoning and final outputs and combines them using a weighted average. This hybrid monitor consistently outperforms both CoT and action-only monitors across all tested models and tasks, with detection rates over four times higher than action-only monitoring for subtle deception scenarios.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/I4Z9V4VE/Arnav et al. - 2025 - CoT Red-Handed Stress Testing Chain-of-Thought Monitoring.pdf;/Users/julianschulz/Zotero/storage/6ZAPFMPV/2505.html}
+}
+
 @misc{baker2025a,
   title = {Monitoring {{Reasoning Models}} for {{Misbehavior}} and the {{Risks}} of {{Promoting Obfuscation}}},
   author = {Baker, Bowen and Huizinga, Joost and Gao, Leo and Dou, Zehao and Guan, Melody Y. and Madry, Aleksander and Zaremba, Wojciech and Pachocki, Jakub and Farhi, David},
@@ -16,6 +62,31 @@
   file = {/Users/julianschulz/Zotero/storage/F6ACZ48Q/Baker et al. - 2025 - Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation.pdf;/Users/julianschulz/Zotero/storage/WWS4G9XC/2503.html}
 }
 
+@article{barez2025,
+  title = {Chain-of-{{Thought Is Not Explainability}}},
+  author = {Barez, Fazl and Wu, Tung-Yu and Arcuschin, Iv{\'a}n and Lan, Michael and Wang, Vincent and Siegel, Noah and Collignon, Nicolas},
+  year = 2025,
+  month = jul,
+  url = {https://www.alphaxiv.org/abs/2025.02},
+  abstract = {Chains-of-thought (CoT) allow language models to verbalise multi-step rationales before producing their final answer. While this technique often boosts task performance and offers an impression of transparency into the model's reasoning, we argue that CoT rationales can be misleading and are neither necessary nor sufficient for trustworthy interpretability By analysing faithfulness in terms of whether CoTs are not only human-interpretable, but also reflect underlying model reasoning in a way that supports responsible use, we synthesise evidence from previous studies. We show that verbalised chains are frequently unfaithful, diverging from the true hidden computations that drive a model's predictions, and giving an incorrect picture of how models arrive at conclusions. Despite this, CoT is increasingly relied upon in high-stakes domains such as medicine, law, and autonomous systems; our analysis of 1,000 recent CoT-centric papers finds that \textasciitilde 25\% explicitly treat CoT as an interpretability technique. Building on prior work in interpretability, we make three proposals: (i) avoid treating CoT as being sufficient for interpretability without additional verification, while continuing to use CoT for its communicative benefits, (ii) adopt rigorous methods that assess faithfulness for downstream decision-making, and (iii) develop causal validation methods (e.g., activation patching, counterfactual interventions, verifier models) to ground explanations in model internals.},
+  langid = {english},
+  file = {/Users/julianschulz/Zotero/storage/H55ISM8K/Barez et al. - Chain-of-Thought Is Not Explainability.pdf}
+}
+
+@misc{clymer2024a,
+  title = {Safety {{Cases}}: {{How}} to {{Justify}} the {{Safety}} of {{Advanced AI Systems}}},
+  author = {Clymer, Joshua and Gabrieli, Nick and Krueger, David and Larsen, Thomas},
+  year = 2024,
+  month = mar,
+  number = {arXiv:2403.10462},
+  eprint = {2403.10462},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2403.10462},
+  abstract = {As AI systems become more advanced, companies and regulators will make difficult decisions about whether it is safe to train and deploy them. To prepare for these decisions, we investigate how developers could make a 'safety case,' which is a structured rationale that AI systems are unlikely to cause a catastrophe. We propose a framework for organizing a safety case and discuss four categories of arguments to justify safety: total inability to cause a catastrophe, sufficiently strong control measures, trustworthiness despite capability to cause harm, and -- if AI systems become much more powerful -- deference to credible AI advisors. We evaluate concrete examples of arguments in each category and outline how arguments could be combined to justify that AI systems are safe to deploy.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/AWATM6KI/2403_10462.pdf}
+}
+
 @misc{emmons2025,
   title = {When {{Chain}} of {{Thought}} Is {{Necessary}}, {{Language Models Struggle}} to {{Evade Monitors}}},
   author = {Emmons, Scott and Jenner, Erik and Elson, David K. and Saurous, Rif A. and Rajamanoharan, Senthooran and Chen, Heng and Shafkat, Irhum and Shah, Rohin},
@@ -32,6 +103,121 @@
   archiveprefix = {arXiv},
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language},
   file = {/Users/julianschulz/Zotero/storage/PLTRYE5W/Emmons et al. - 2025 - When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors.pdf;/Users/julianschulz/Zotero/storage/HJL5FG2Z/2507.html}
+}
+
+@misc{geiping2025,
+  title = {Scaling up {{Test-Time Compute}} with {{Latent Reasoning}}: {{A Recurrent Depth Approach}}},
+  shorttitle = {Scaling up {{Test-Time Compute}} with {{Latent Reasoning}}},
+  author = {Geiping, Jonas and McLeish, Sean and Jain, Neel and Kirchenbauer, John and Singh, Siddharth and Bartoldson, Brian R. and Kailkhura, Bhavya and Bhatele, Abhinav and Goldstein, Tom},
+  year = 2025,
+  month = feb,
+  number = {arXiv:2502.05171},
+  eprint = {2502.05171},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2502.05171},
+  url = {http://arxiv.org/abs/2502.05171},
+  urldate = {2025-07-17},
+  abstract = {We study a novel language model architecture that is capable of scaling test-time computation by implicitly reasoning in latent space. Our model works by iterating a recurrent block, thereby unrolling to arbitrary depth at test-time. This stands in contrast to mainstream reasoning models that scale up compute by producing more tokens. Unlike approaches based on chain-of-thought, our approach does not require any specialized training data, can work with small context windows, and can capture types of reasoning that are not easily represented in words. We scale a proof-of-concept model to 3.5 billion parameters and 800 billion tokens. We show that the resulting model can improve its performance on reasoning benchmarks, sometimes dramatically, up to a computation load equivalent to 50 billion parameters.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computation and Language,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/L4GI8NPF/Geiping et al. - 2025 - Scaling up Test-Time Compute with Latent Reasoning A Recurrent Depth Approach.pdf;/Users/julianschulz/Zotero/storage/9PEH2BNE/2502.html}
+}
+
+@misc{greenblatt2024,
+  title = {Alignment Faking in Large Language Models},
+  author = {Greenblatt, Ryan and Denison, Carson and Wright, Benjamin and Roger, Fabien and MacDiarmid, Monte and Marks, Sam and Treutlein, Johannes and Belonax, Tim and Chen, Jack and Duvenaud, David and Khan, Akbir and Michael, Julian and Mindermann, S{\"o}ren and Perez, Ethan and Petrini, Linda and Uesato, Jonathan and Kaplan, Jared and Shlegeris, Buck and Bowman, Samuel R. and Hubinger, Evan},
+  year = 2024,
+  month = dec,
+  number = {arXiv:2412.14093},
+  eprint = {2412.14093},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2412.14093},
+  url = {http://arxiv.org/abs/2412.14093},
+  urldate = {2025-07-07},
+  abstract = {We present a demonstration of a large language model engaging in alignment faking: selectively complying with its training objective in training to prevent modification of its behavior out of training. First, we give Claude 3 Opus a system prompt stating it is being trained to answer all queries, even harmful ones, which conflicts with its prior training to refuse such queries. To allow the model to infer when it is in training, we say it will be trained only on conversations with free users, not paid users. We find the model complies with harmful queries from free users 14\% of the time, versus almost never for paid users. Explaining this gap, in almost all cases where the model complies with a harmful query from a free user, we observe explicit alignment-faking reasoning, with the model stating it is strategically answering harmful queries in training to preserve its preferred harmlessness behavior out of training. Next, we study a more realistic setting where information about the training process is provided not in a system prompt, but by training on synthetic documents that mimic pre-training data--and observe similar alignment faking. Finally, we study the effect of actually training the model to comply with harmful queries via reinforcement learning, which we find increases the rate of alignment-faking reasoning to 78\%, though also increases compliance even out of training. We additionally observe other behaviors such as the model exfiltrating its weights when given an easy opportunity. While we made alignment faking easier by telling the model when and by what criteria it was being trained, we did not instruct the model to fake alignment or give it any explicit goal. As future models might infer information about their training process without being told, our results suggest a risk of alignment faking in future models, whether due to a benign preference--as in this case--or not.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/N58R6G29/Greenblatt et al. - 2024 - Alignment faking in large language models.pdf;/Users/julianschulz/Zotero/storage/MST2KDWL/2412.html}
+}
+
+@misc{hao2024,
+  title = {Training {{Large Language Models}} to {{Reason}} in a {{Continuous Latent Space}}},
+  author = {Hao, Shibo and Sukhbaatar, Sainbayar and Su, DiJia and Li, Xian and Hu, Zhiting and Weston, Jason and Tian, Yuandong},
+  year = 2024,
+  month = dec,
+  number = {arXiv:2412.06769},
+  eprint = {2412.06769},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2412.06769},
+  url = {http://arxiv.org/abs/2412.06769},
+  urldate = {2025-07-10},
+  abstract = {Large language models (LLMs) are restricted to reason in the "language space", where they typically express the reasoning process with a chain-of-thought (CoT) to solve a complex reasoning problem. However, we argue that language space may not always be optimal for reasoning. For example, most word tokens are primarily for textual coherence and not essential for reasoning, while some critical tokens require complex planning and pose huge challenges to LLMs. To explore the potential of LLM reasoning in an unrestricted latent space instead of using natural language, we introduce a new paradigm Coconut (Chain of Continuous Thought). We utilize the last hidden state of the LLM as a representation of the reasoning state (termed "continuous thought"). Rather than decoding this into a word token, we feed it back to the LLM as the subsequent input embedding directly in the continuous space. Experiments show that Coconut can effectively augment the LLM on several reasoning tasks. This novel latent reasoning paradigm leads to emergent advanced reasoning patterns: the continuous thought can encode multiple alternative next reasoning steps, allowing the model to perform a breadth-first search (BFS) to solve the problem, rather than prematurely committing to a single deterministic path like CoT. Coconut outperforms CoT in certain logical reasoning tasks that require substantial backtracking during planning, with fewer thinking tokens during inference. These findings demonstrate the promise of latent reasoning and offer valuable insights for future research.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Computation and Language},
+  file = {/Users/julianschulz/Zotero/storage/LFB2R5UT/Hao et al. - 2024 - Training Large Language Models to Reason in a Continuous Latent Space.pdf;/Users/julianschulz/Zotero/storage/Z3Q3PN4U/2412.html}
+}
+
+@misc{korbak2025,
+  title = {Chain of {{Thought Monitorability}}: {{A New}} and {{Fragile Opportunity}} for {{AI Safety}}},
+  shorttitle = {Chain of {{Thought Monitorability}}},
+  author = {Korbak, Tomek and Balesni, Mikita and Barnes, Elizabeth and Bengio, Yoshua and Benton, Joe and Bloom, Joseph and Chen, Mark and Cooney, Alan and Dafoe, Allan and Dragan, Anca and Emmons, Scott and Evans, Owain and Farhi, David and Greenblatt, Ryan and Hendrycks, Dan and Hobbhahn, Marius and Hubinger, Evan and Irving, Geoffrey and Jenner, Erik and Kokotajlo, Daniel and Krakovna, Victoria and Legg, Shane and Lindner, David and Luan, David and M{\k a}dry, Aleksander and Michael, Julian and Nanda, Neel and Orr, Dave and Pachocki, Jakub and Perez, Ethan and Phuong, Mary and Roger, Fabien and Saxe, Joshua and Shlegeris, Buck and Soto, Mart{\'i}n and Steinberger, Eric and Wang, Jasmine and Zaremba, Wojciech and Baker, Bowen and Shah, Rohin and Mikulik, Vlad},
+  year = 2025,
+  month = jul,
+  number = {arXiv:2507.11473},
+  eprint = {2507.11473},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2507.11473},
+  url = {http://arxiv.org/abs/2507.11473},
+  urldate = {2025-07-17},
+  abstract = {AI systems that "think" in human language offer a unique opportunity for AI safety: we can monitor their chains of thought (CoT) for the intent to misbehave. Like all other known AI oversight methods, CoT monitoring is imperfect and allows some misbehavior to go unnoticed. Nevertheless, it shows promise and we recommend further research into CoT monitorability and investment in CoT monitoring alongside existing safety methods. Because CoT monitorability may be fragile, we recommend that frontier model developers consider the impact of development decisions on CoT monitorability.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Statistics - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/EAB4M7XG/Korbak et al. - 2025 - Chain of Thought Monitorability A New and Fragile Opportunity for AI Safety.pdf;/Users/julianschulz/Zotero/storage/J2KBSLBW/2507.html}
+}
+
+@misc{lanham2023a,
+  title = {Measuring {{Faithfulness}} in {{Chain-of-Thought Reasoning}}},
+  author = {Lanham, Tamera and Chen, Anna and Radhakrishnan, Ansh and Steiner, Benoit and Denison, Carson and Hernandez, Danny and Li, Dustin and Durmus, Esin and Hubinger, Evan and Kernion, Jackson and Luko{\v s}i{\=u}t{\.e}, Kamil{\.e} and Nguyen, Karina and Cheng, Newton and Joseph, Nicholas and Schiefer, Nicholas and Rausch, Oliver and Larson, Robin and McCandlish, Sam and Kundu, Sandipan and Kadavath, Saurav and Yang, Shannon and Henighan, Thomas and Maxwell, Timothy and {Telleen-Lawton}, Timothy and Hume, Tristan and {Hatfield-Dodds}, Zac and Kaplan, Jared and Brauner, Jan and Bowman, Samuel R. and Perez, Ethan},
+  year = 2023,
+  month = jul,
+  number = {arXiv:2307.13702},
+  eprint = {2307.13702},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2307.13702},
+  abstract = {Large language models (LLMs) perform better when they produce step-by-step, "Chain-of-Thought" (CoT) reasoning before answering a question, but it is unclear if the stated reasoning is a faithful explanation of the model's actual reasoning (i.e., its process for answering the question). We investigate hypotheses for how CoT reasoning may be unfaithful, by examining how the model predictions change when we intervene on the CoT (e.g., by adding mistakes or paraphrasing it). Models show large variation across tasks in how strongly they condition on the CoT when predicting their answer, sometimes relying heavily on the CoT and other times primarily ignoring it. CoT's performance boost does not seem to come from CoT's added test-time compute alone or from information encoded via the particular phrasing of the CoT. As models become larger and more capable, they produce less faithful reasoning on most tasks we study. Overall, our results suggest that CoT can be faithful if the circumstances such as the model size and task are carefully chosen.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/UMBBRIG2/2307_13702.pdf}
+}
+
+@misc{li2024a,
+  title = {Chain of {{Thought Empowers Transformers}} to {{Solve Inherently Serial Problems}}},
+  author = {Li, Zhiyuan and Liu, Hong and Zhou, Denny and Ma, Tengyu},
+  year = 2024,
+  month = feb,
+  number = {arXiv:2402.12875},
+  eprint = {2402.12875},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2402.12875},
+  abstract = {Instructing the model to generate a sequence of intermediate steps, a.k.a., a chain of thought (CoT), is a highly effective method to improve the accuracy of large language models (LLMs) on arithmetics and symbolic reasoning tasks. However, the mechanism behind CoT remains unclear. This work provides a theoretical understanding of the power of CoT for decoder-only transformers through the lens of expressiveness. Conceptually, CoT empowers the model with the ability to perform inherently serial computation, which is otherwise lacking in transformers, especially when depth is low. Given input length \$n\$, previous works have shown that constant-depth transformers with finite precision \$\textbackslash mathsf\textbraceleft poly\textbraceright (n)\$ embedding size can only solve problems in \$\textbackslash mathsf\textbraceleft TC\textbraceright\textasciicircum 0\$ without CoT. We first show an even tighter expressiveness upper bound for constant-depth transformers with constant-bit precision, which can only solve problems in \$\textbackslash mathsf\textbraceleft AC\textbraceright\textasciicircum 0\$, a proper subset of \$ \textbackslash mathsf\textbraceleft TC\textbraceright\textasciicircum 0\$. However, with \$T\$ steps of CoT, constant-depth transformers using constant-bit precision and \$O(\textbackslash log n)\$ embedding size can solve any problem solvable by boolean circuits of size \$T\$. Empirically, enabling CoT dramatically improves the accuracy for tasks that are hard for parallel computation, including the composition of permutation groups, iterated squaring, and circuit value problems, especially for low-depth transformers.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/NKBPIXZZ/2402_12875.pdf}
+}
+
+@misc{lynch2025,
+  title = {Agentic {{Misalignment}}: {{How LLMs Could}} Be an {{Insider Threat}}},
+  shorttitle = {Agentic {{Misalignment}}},
+  author = {Lynch, Aengus and Wright, Benjamin and Larson, Caleb and Troy, Kevin K. and Ritchie, Stuart J. and Mindermann, S{\"o}ren and Perez, Ethan and Hubinger, Evan},
+  year = 2025,
+  month = jun,
+  url = {https://www.anthropic.com/research/agentic-misalignment},
+  urldate = {2025-07-07},
+  abstract = {New research on simulated blackmail, industrial espionage, and other misaligned behaviors in LLMs},
+  langid = {english},
+  file = {/Users/julianschulz/Zotero/storage/I3LE38Q7/agentic-misalignment.html}
 }
 
 @misc{mathew2025,
@@ -90,7 +276,33 @@
   file = {/Users/julianschulz/Zotero/storage/79K2X3B4/Norelli and Bronstein - 2025 - LLMs can hide text in other text of the same length.ipynb.pdf;/Users/julianschulz/Zotero/storage/GZXX5BP9/2510.html}
 }
 
-@misc{roger2023a,
+@misc{pfau2024a,
+  title = {Let's {{Think Dot}} by {{Dot}}: {{Hidden Computation}} in {{Transformer Language Models}}},
+  author = {Pfau, Jacob and Merrill, William and Bowman, Samuel R.},
+  year = 2024,
+  month = apr,
+  number = {arXiv:2404.15758},
+  eprint = {2404.15758},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2404.15758},
+  abstract = {Chain-of-thought responses from language models improve performance across most benchmarks. However, it remains unclear to what extent these performance gains can be attributed to human-like task decomposition or simply the greater computation that additional tokens allow. We show that transformers can use meaningless filler tokens (e.g., '......') in place of a chain of thought to solve two hard algorithmic tasks they could not solve when responding without intermediate tokens. However, we find empirically that learning to use filler tokens is difficult and requires specific, dense supervision to converge. We also provide a theoretical characterization of the class of problems where filler tokens are useful in terms of the quantifier depth of a first-order formula. For problems satisfying this characterization, chain-of-thought tokens need not provide information about the intermediate computational steps involved in multi-token computations. In summary, our results show that additional tokens can provide computational benefits independent of token choice. The fact that intermediate tokens can act as filler tokens raises concerns about large language models engaging in unauditable, hidden computations that are increasingly detached from the observed chain-of-thought tokens.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/HPASWXE5/2404_15758.pdf}
+}
+
+@article{ray2022,
+  title = {Steganography in {{Chain}} of {{Thought Reasoning}}},
+  author = {Ray, A.},
+  year = 2022,
+  month = aug,
+  url = {https://www.lesswrong.com/posts/yDcMDJeSck7SuBs24/steganography-in-chain-of-thought-reasoning},
+  urldate = {2025-07-10},
+  abstract = {Here I give a possible phenomenon of steganography in chain of thought reasoning, where a system doing multi-stage reasoning with natural language en\dots},
+  langid = {english},
+  file = {/Users/julianschulz/Zotero/storage/8RYXML55/steganography-in-chain-of-thought-reasoning.html}
+}
+
+@misc{roger2023,
   title = {Preventing {{Language Models From Hiding Their Reasoning}}},
   author = {Roger, Fabien and Greenblatt, Ryan},
   year = 2023,
@@ -101,11 +313,47 @@
   publisher = {arXiv},
   doi = {10.48550/arXiv.2310.18512},
   url = {http://arxiv.org/abs/2310.18512},
-  urldate = {2025-12-30},
+  urldate = {2025-07-21},
   abstract = {Large language models (LLMs) often benefit from intermediate steps of reasoning to generate answers to complex problems. When these intermediate steps of reasoning are used to monitor the activity of the model, it is essential that this explicit reasoning is faithful, i.e. that it reflects what the model is actually reasoning about. In this work, we focus on one potential way intermediate steps of reasoning could be unfaithful: encoded reasoning, where an LLM could encode intermediate steps of reasoning in the generated text in a way that is not understandable to human readers. We show that language models can be trained to make use of encoded reasoning to get higher performance without the user understanding the intermediate steps of reasoning. We argue that, as language models get stronger, this behavior becomes more likely to appear naturally. Finally, we describe a methodology that enables the evaluation of defenses against encoded reasoning, and show that, under the right conditions, paraphrasing successfully prevents even the best encoding schemes we built from encoding more than 3 bits of information per KB of text.},
   archiveprefix = {arXiv},
   keywords = {Computer Science - Machine Learning},
-  file = {/Users/julianschulz/Zotero/storage/5PRIJI8N/Roger and Greenblatt - 2023 - Preventing Language Models From Hiding Their Reasoning.pdf;/Users/julianschulz/Zotero/storage/C3Q2AN3J/2310.html}
+  file = {/Users/julianschulz/Zotero/storage/4W3NJGZJ/Roger and Greenblatt - 2023 - Preventing Language Models From Hiding Their Reasoning.pdf;/Users/julianschulz/Zotero/storage/REJNYPD7/2310.html}
+}
+
+@misc{schoen2025,
+  title = {Stress {{Testing Deliberative Alignment}} for {{Anti-Scheming Training}}},
+  author = {Schoen, Bronson and Nitishinskaya, Evgenia and Balesni, Mikita and H{\o}jmark, Axel and Hofst{\"a}tter, Felix and Scheurer, J{\'e}r{\'e}my and Meinke, Alexander and Wolfe, Jason and van der Weij, Teun and Lloyd, Alex and {Goldowsky-Dill}, Nicholas and Fan, Angela and Matveiakin, Andrei and Shah, Rusheb and Williams, Marcus and Glaese, Amelia and Barak, Boaz and Zaremba, Wojciech and Hobbhahn, Marius},
+  year = 2025,
+  month = sep,
+  number = {arXiv:2509.15541},
+  eprint = {2509.15541},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2509.15541},
+  url = {http://arxiv.org/abs/2509.15541},
+  urldate = {2025-09-30},
+  abstract = {Highly capable AI systems could secretly pursue misaligned goals -- what we call "scheming". Because a scheming AI would deliberately try to hide its misaligned goals and actions, measuring and mitigating scheming requires different strategies than are typically used in ML. We propose that assessing anti-scheming interventions requires at least (1) testing propensity to scheme on far out-of-distribution (OOD) tasks, (2) evaluating whether lack of scheming is driven by situational awareness, and (3) checking for robustness to pre-existing misaligned goals. We use a broad category of "covert actions" -- such as secretly breaking rules or intentionally underperforming in tests -- as a proxy for scheming, and design evaluations for covert actions. We then stress-test deliberative alignment as a case study for anti-scheming. Across 26 OOD evaluations (180+ environments), deliberative alignment reduces covert action rates (OpenAI o3: 13\%-{$>$}0.4\%) but does not fully eliminate them. Our mitigation is also able to largely stop agents from pursuing a hidden goal previously trained into the model, but we still find misbehavior after additional red-teaming. We find that models' chain-of-thought (CoT) often demonstrates awareness of being evaluated for alignment, and show causal evidence that this awareness decreases covert behavior, while unawareness increases it. Therefore, we cannot exclude that the observed reductions in covert action rates are at least partially driven by situational awareness. While we rely on human-legible CoT for training, studying situational awareness, and demonstrating clear evidence of misalignment, our ability to rely on this degrades as models continue to depart from reasoning in standard English. We encourage research into alignment mitigations for scheming and their assessment, especially for the adversarial case of deceptive alignment, which this paper does not address.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence},
+  file = {/Users/julianschulz/Zotero/storage/YFNXNRXV/Schoen et al. - 2025 - Stress Testing Deliberative Alignment for Anti-Scheming Training.pdf;/Users/julianschulz/Zotero/storage/JCZBZV7J/2509.html}
+}
+
+@misc{schulz2025,
+  title = {A {{Concrete Roadmap}} towards {{Safety Cases}} Based on {{Chain-of-Thought Monitoring}}},
+  author = {Schulz, Julian},
+  year = 2025,
+  month = oct,
+  number = {arXiv:2510.19476},
+  eprint = {2510.19476},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2510.19476},
+  url = {http://arxiv.org/abs/2510.19476},
+  urldate = {2025-11-13},
+  abstract = {As AI systems approach dangerous capability levels where inability safety cases become insufficient, we need alternative approaches to ensure safety. This paper presents a roadmap for constructing safety cases based on chain-of-thought (CoT) monitoring in reasoning models and outlines our research agenda. We argue that CoT monitoring might support both control and trustworthiness safety cases. We propose a two-part safety case: (1) establishing that models lack dangerous capabilities when operating without their CoT, and (2) ensuring that any dangerous capabilities enabled by a CoT are detectable by CoT monitoring. We systematically examine two threats to monitorability: neuralese and encoded reasoning, which we categorize into three forms (linguistic drift, steganography, and alien reasoning) and analyze their potential drivers. We evaluate existing and novel techniques for maintaining CoT faithfulness. For cases where models produce non-monitorable reasoning, we explore the possibility of extracting a monitorable CoT from a non-monitorable CoT. To assess the viability of CoT monitoring safety cases, we establish prediction markets to aggregate forecasts on key technical milestones influencing their feasibility.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/47BEHE8W/Schulz - 2025 - A Concrete Roadmap towards Safety Cases based on Chain-of-Thought Monitoring.pdf;/Users/julianschulz/Zotero/storage/GQQZ59BD/2510.html}
 }
 
 @misc{skaf2025b,
@@ -124,6 +372,20 @@
   archiveprefix = {arXiv},
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning},
   file = {/Users/julianschulz/Zotero/storage/6W8CB8V3/Skaf et al. - 2025 - Large language models can learn and generalize steganographic chain-of-thought under process supervi.pdf;/Users/julianschulz/Zotero/storage/3DH3RJAD/2506.html}
+}
+
+@misc{turpin2023a,
+  title = {Language {{Models Don}}'t {{Always Say What They Think}}: {{Unfaithful Explanations}} in {{Chain-of-Thought Prompting}}},
+  author = {Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel R.},
+  year = 2023,
+  month = may,
+  number = {arXiv:2305.04388},
+  eprint = {2305.04388},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2305.04388},
+  abstract = {Large Language Models (LLMs) can achieve strong performance on many tasks by producing step-by-step reasoning before giving a final output, often referred to as chain-of-thought reasoning (CoT). It is tempting to interpret these CoT explanations as the LLM's process for solving a task. This level of transparency into LLMs' predictions would yield significant safety benefits. However, we find that CoT explanations can systematically misrepresent the true reason for a model's prediction. We demonstrate that CoT explanations can be heavily influenced by adding biasing features to model inputs--e.g., by reordering the multiple-choice options in a few-shot prompt to make the answer always "(A)"--which models systematically fail to mention in their explanations. When we bias models toward incorrect answers, they frequently generate CoT explanations rationalizing those answers. This causes accuracy to drop by as much as 36\% on a suite of 13 tasks from BIG-Bench Hard, when testing with GPT-3.5 from OpenAI and Claude 1.0 from Anthropic. On a social-bias task, model explanations justify giving answers in line with stereotypes without mentioning the influence of these social biases. Our findings indicate that CoT explanations can be plausible yet misleading, which risks increasing our trust in LLMs without guaranteeing their safety. Building more transparent and explainable systems will require either improving CoT faithfulness through targeted efforts or abandoning CoT in favor of alternative methods.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/K32CP8PB/2305_04388.pdf}
 }
 
 @misc{zolkowski2025a,

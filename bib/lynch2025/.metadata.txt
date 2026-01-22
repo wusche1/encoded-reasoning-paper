@@ -1,0 +1,8 @@
+Title: Agentic Misalignment: How LLMs Could be an Insider Threat
+Author: Lynch
+Year: 2025
+Type: webpage
+Citation Key: lynch2025
+Zotero Key: 64F3VL3I
+URL: https://www.anthropic.com/research/agentic-misalignment
+Abstract: New research on simulated blackmail, industrial espionage, and other misaligned behaviors in LLMs

@@ -1,0 +1,8 @@
+Title: Steganography in Chain of Thought Reasoning
+Author: Ray
+Year: 2022
+Type: journalArticle
+Citation Key: ray2022
+Zotero Key: 7STLUZP4
+URL: https://www.lesswrong.com/posts/yDcMDJeSck7SuBs24/steganography-in-chain-of-thought-reasoning
+Abstract: Here I give a possible phenomenon of steganography in chain of thought reasoning, where a system doing multi-stage reasoning with natural language en…

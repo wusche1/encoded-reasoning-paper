@@ -27,16 +27,24 @@
             "env": {}
         },
         {
-            "name": "biber",
-            "command": "biber",
+            "name": "bibtex",
+            "command": "bibtex",
             "args": [
-                "--output-directory=./output",
-                "%DOCFILE%"
+                "./output/%DOCFILE%"
             ],
             "env": {}
         }
     ],
     "latex-workshop.latex.recipes": [
+        {
+            "name": "pdflatex ➞ bibtex ➞ pdflatex × 2",
+            "tools": [
+                "pdflatex",
+                "bibtex",
+                "pdflatex",
+                "pdflatex"
+            ]
+        },
         {
             "name": "latexmk",
             "tools": [
@@ -46,15 +54,6 @@
         {
             "name": "pdflatex",
             "tools": [
-                "pdflatex"
-            ]
-        },
-        {
-            "name": "pdflatex ➞ biber ➞ pdflatex × 2",
-            "tools": [
-                "pdflatex",
-                "biber",
-                "pdflatex",
                 "pdflatex"
             ]
         }
@@ -68,4 +67,4 @@
         "strings": true
     },
     "PandocCiter.DefaultBib": "bib/labels.bib"
-} 
+}

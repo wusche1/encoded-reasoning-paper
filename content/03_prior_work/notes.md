@@ -68,3 +68,7 @@ Previous paper investigating learning encoded / obfuscated reasoning / steganogr
 
  @motwani2025
  - prompt frontier LLMs itno steganographucally specific information in such a way that another LLM can decode the secret information
+
+
+ so: there has been so far no decicive demonstration of encoded reasoning arising due to RL with otpimisation pressure on the CoT
+ 

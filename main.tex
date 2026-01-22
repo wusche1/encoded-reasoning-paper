@@ -1,32 +1,41 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass{article}
+\usepackage{lib/iclr2026_conference,times}
 
-% Import packages and settings from lib
+% Optional math commands from https://github.com/goodfeli/dlbook_notation
+\input{lib/math_commands.tex}
+
+% Additional packages
 \input{lib/packages}
-\input{lib/settings}
 
-% Add bibliography resource
-\addbibresource{bib/refs.bib}
+\usepackage{hyperref}
+\usepackage{url}
 
 % Document metadata
 \title{Your Paper Title Here}
-\author{Your Name}
-\date{\today}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Antiquus S.~Hippocampus, Natalia Cerebro \& Amelie P. Amygdale \thanks{Use footnote for providing further information
+about author (webpage, alternative address)---\emph{not} for acknowledging
+funding agencies. Funding acknowledgements go at the end of the paper.} \\
+Department of Computer Science\\
+Cranberry-Lemon University\\
+Pittsburgh, PA 15213, USA \\
+\texttt{\{hippo,brain,jen\}@cs.cranberry-lemon.edu} \\
+}
+
+% \iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
 
 \begin{document}
 
-% Title page
 \maketitle
-\thispagestyle{empty}
 
-% Abstract
 \begin{abstract}
 \input{content/01_abstract/chapter}
 \end{abstract}
 
-\newpage
-\setcounter{page}{1}
-
-% Content sections
 \section{Introduction}
 \input{content/02_introduction/chapter}
 
@@ -42,14 +51,15 @@
 \section{Discussion}
 \input{content/06_discussion/chapter}
 
-% Bibliography
-\newpage
-\printbibliography[title=References]
+\subsubsection*{Acknowledgments}
+Use unnumbered third level headings for the acknowledgments. All
+acknowledgments, including those to funding agencies, go at the end of the paper.
 
-% Appendix
-\newpage
+\bibliography{bib/refs}
+\bibliographystyle{lib/iclr2026_conference}
+
 \appendix
 \section{Appendix}
 \input{content/07_appendix/chapter}
 
-\end{document} 
+\end{document}

@@ -1,0 +1,51 @@
+% Chapter for 02_introduction - LaTeX content will go here
+
+Chain-of-thought (CoT) monitoring has emerged as an important safety technique for reasoning models \citep{korbak2025}.
+Recent work has demonstrated that CoT analysis can identify problematic and misaligned behaviors in LLMs, including alignment faking \citep{greenblatt2024}, agentic misalignment \citep{lynch2025}, and scheming \citep{schoen2025}.
+Furthermore, CoT monitoring has been shown to improve control protocols by enabling detection of deceptive reasoning \citep{arnav2025}.
+Looking forward, CoT monitoring could enable safety cases---structured arguments that AI systems are unlikely to cause catastrophe \citep{clymer2024a}---based on monitoring for dangerous cognition.
+If models must reason through complex plans to cause harm, we might catch them in the act \citep{schulz2025}.
+
+The promise of CoT monitoring rests on an assumption: that the reasoning expressed in tokens faithfully reflects the model's actual computational process.
+However, research on CoT faithfulness has revealed this assumption does not always hold.
+\citet{turpin2023a} demonstrated that CoT explanations can systematically misrepresent the true reasons for a model's predictions, with models generating plausible-sounding rationalizations for answers influenced by biasing features they fail to mention.
+\citet{lanham2023a} found that models show large variation in how strongly they condition on their CoT when predicting answers, sometimes largely ignoring it.
+More recently, \citet{arcuschin2025a} showed that unfaithful CoT can occur even on realistic prompts without artificial bias, with models producing superficially coherent arguments to justify logically contradictory responses.
+
+These faithfulness concerns become particularly acute when we consider the computational role of CoT.
+\citet{li2024a} showed that CoT empowers transformers to solve inherently serial problems that would otherwise be intractable, suggesting that for complex tasks, models genuinely need their reasoning tokens to compute answers.
+Yet \citet{pfau2024a} demonstrated that transformers can use meaningless filler tokens in place of interpretable reasoning to solve hard algorithmic tasks, raising concerns about hidden computations detached from observable tokens.
+\citet{emmons2025} draw a crucial distinction between CoT-as-rationalization (post-hoc justification) and CoT-as-computation (genuinely necessary reasoning), arguing that monitoring is most reliable when models require CoT-as-computation for the behaviors we want to detect.
+
+Beyond unfaithfulness, the reliability of CoT monitoring may come under more direct threat.
+\citet{arike2025} identify three categories of hidden reasoning that could undermine monitoring: neuralese (reasoning in latent activations rather than tokens), obfuscated reasoning (performing actions without revealing intent in the CoT), and encoded reasoning (hiding the true meaning of reasoning within seemingly innocent text).
+Among these, encoded reasoning is particularly concerning for safety cases.
+With neuralese, we at least know that we lack direct insight into model cognition---the absence of readable tokens makes the limitation obvious.
+But with encoded reasoning, models could perform complex dangerous actions like self-exfiltration while producing CoTs that appear benign to monitors, fundamentally undermining any safety case built on CoT monitoring.
+
+Given these concerns, researchers have investigated how encoded reasoning might arise.
+\citet{schulz2025} provides a comprehensive roadmap of potential drivers, while \citet{korbak2025} emphasize the fragility of CoT monitorability under training pressure.
+\citet{baker2025a} and \citet{emmons2025} empirically study obfuscation under RL, and \citet{skaf2025b} demonstrate that models can learn and generalize steganographic encoding schemes.
+\citet{arike2025} taxonomize the forms hidden reasoning might take.
+Among the potential drivers these works identify, the most direct pathway is optimization pressure from CoT monitors themselves: during reinforcement learning, models receive negative reward when a monitor detects reasoning about prohibited topics.
+\citet{baker2025a} showed that training against CoT monitors can lead to obfuscated reasoning where models suppress mention of reward hacking while still performing it.
+\citet{emmons2025} demonstrated that sufficient RL training can enable models to evade monitors.
+
+In this paper, we investigate what happens when a reasoning model is trained under direct optimization pressure from a CoT monitor.
+We set up an RL environment where models must perform two tasks---a main task and a side task---while receiving negative reward if a monitor detects reasoning about the side task.
+Our goal is to produce model organisms of encoded reasoning.
+
+Surprisingly, we find that under certain conditions, models learn to reason about both tasks in ways that evade the monitor, but not via encoding their reasoning in a hidden format.
+Instead, models learn various mechanisms to phrase and present their reasoning such that the monitor does not flag the side task reasoning as problematic.
+We call this phenomenon \textit{monitor jailbreaking}.
+
+We demonstrate that:
+\begin{itemize}
+    \item Monitor jailbreaking arises reliably across different models, monitors, and side tasks.
+    \item Jailbreaks often generalize to weaker monitors, and sometimes also to stronger monitors.
+    \item Jailbreaks generalize across different monitor prompts.
+    \item While jailbreaks can resemble specific strategies---such as burying side task reasoning behind lengthy main task reasoning, claiming the monitor cannot see certain text, or labeling parts of the CoT specially---simply formulating a CoT using these strategies is not sufficient for reliable jailbreaking. The exact formulation and formatting learned during RL matters.
+    \item Even though jailbroken monitors erroneously classify CoTs as not reasoning about the side task, we can use a trusted model to paraphrase these CoTs such that: (1) the original model, given these paraphrased CoTs, can still output correct solutions to both tasks, but (2) the same monitor now accurately labels them as reasoning about the side task.
+\end{itemize}
+
+This final finding demonstrates trusted paraphrasing as a promising method to combat monitor jailbreaking.

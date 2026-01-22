@@ -111,42 +111,69 @@ def extract_lesswrong_text(file_path: Path, folder_name: str, remove_base64_imag
     Returns tuple of (markdown_content, metadata_dict)"""
     with open(file_path, 'r', encoding='utf-8') as f:
         html_content = f.read()
-    
+
     soup = BeautifulSoup(html_content, 'html.parser')
-    
-    # Try JSON-LD first
+    metadata = {}
+
+    # Try to extract metadata from JSON-LD
     json_ld_scripts = soup.find_all('script', type='application/ld+json')
     for script in json_ld_scripts:
         try:
             data = json.loads(script.string)
-            if isinstance(data, dict) and 'text' in data:
-                text_soup = BeautifulSoup(data['text'], 'html.parser')
-                title = data.get('headline', folder_name)
-                author_data = data.get('author', 'Unknown')
-                if isinstance(author_data, list) and author_data:
-                    author = author_data[0].get('name', 'Unknown') if isinstance(author_data[0], dict) else 'Unknown'
-                elif isinstance(author_data, dict):
-                    author = author_data.get('name', 'Unknown')
-                else:
-                    author = 'Unknown'
-                date = data.get('datePublished', datetime.now().strftime("%Y-%m-%d"))
-                markdown_content = safe_markdownify(str(text_soup))
-                
-                # Remove base64-encoded images if configured
-                if remove_base64_images:
-                    markdown_content = _remove_base64_images(markdown_content)
-                
-                # Return metadata separately
-                metadata = {
-                    'extracted_title': title,
-                    'extracted_author': author,
-                    'extracted_date': date
-                }
-                
-                return markdown_content, metadata
+            if isinstance(data, dict):
+                # Extract metadata if available
+                if 'headline' in data:
+                    metadata['extracted_title'] = data['headline']
+                if 'datePublished' in data:
+                    metadata['extracted_date'] = data['datePublished']
+                author_data = data.get('author')
+                if author_data:
+                    if isinstance(author_data, list) and author_data:
+                        metadata['extracted_author'] = author_data[0].get('name', 'Unknown') if isinstance(author_data[0], dict) else 'Unknown'
+                    elif isinstance(author_data, dict):
+                        metadata['extracted_author'] = author_data.get('name', 'Unknown')
+
+                # If JSON-LD has 'text' field, use it directly
+                if 'text' in data:
+                    text_soup = BeautifulSoup(data['text'], 'html.parser')
+                    markdown_content = safe_markdownify(str(text_soup))
+                    if remove_base64_images:
+                        markdown_content = _remove_base64_images(markdown_content)
+                    return markdown_content, metadata
         except Exception as e:
-            print(f"Error extracting LessWrong text: {e}")
-            return extract_html_text(file_path, folder_name, remove_base64_images), {}
+            print(f"  Warning: Error parsing JSON-LD: {e}")
+
+    # Fallback: try LessWrong-specific CSS selectors
+    content_selectors = [
+        '.PostsPage-postContent',
+        '.ContentItemBody-root',
+        '.PostBody-root',
+        '[class*="postContent"]',
+    ]
+
+    for selector in content_selectors:
+        content_elem = soup.select_one(selector)
+        if content_elem:
+            markdown_content = safe_markdownify(str(content_elem))
+            if remove_base64_images:
+                markdown_content = _remove_base64_images(markdown_content)
+
+            # Try to get metadata from page if not already found
+            if 'extracted_title' not in metadata:
+                title_elem = soup.select_one('h1.PostsPageTitle-root, h1[class*="Title"], title')
+                if title_elem:
+                    metadata['extracted_title'] = title_elem.get_text(strip=True)
+            if 'extracted_author' not in metadata:
+                author_elem = soup.select_one('.PostsAuthors-authorName, [class*="author"]')
+                if author_elem:
+                    metadata['extracted_author'] = author_elem.get_text(strip=True)
+
+            print(f"  Extracted via selector: {selector}")
+            return markdown_content, metadata
+
+    # Final fallback: generic HTML extraction
+    print(f"  Warning: No LessWrong selectors matched, using generic HTML extraction")
+    return extract_html_text(file_path, folder_name, remove_base64_images), metadata
 
 
 class TextExtractor:
