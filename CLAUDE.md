@@ -31,6 +31,7 @@ uv run python scripts/tools/search_bib.py "your query"
 ### Content Structure
 - `content/*/notes.md` - User's draft notes and source material
 - `content/*/chapter.tex` - Polished LaTeX chapters (AI writes these from notes)
+- `content/*/claude_notes.md` - AI's research notes for that chapter (only use when explicitly instructed to look something up and take notes)
 - `main.tex` - Document root that includes all chapters
 
 ### Bibliography System
@@ -74,3 +75,4 @@ The pipeline executes:
 6. **Use RAG tool** for literature questions: `uv run python scripts/tools/rag.py "query"`
 7. **Notes are the source of truth** - chapters should never contain information not in notes
 8. **Never manually edit `bib/refs.bib`** - This file is auto-synced from Zotero. To add citations, use the Zotero skill to add papers. The sync script will automatically update refs.bib.
+9. **Avoid em-dashes (---)** - Overused by LLMs; use commas, parentheses, or separate sentences instead

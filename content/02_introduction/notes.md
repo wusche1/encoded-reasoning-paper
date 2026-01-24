@@ -14,21 +14,25 @@
 
 ## Computational Role of CoT
 - In consideratins what might lead a reasoining model to learn encoded reasoning and specifically steganography, optimisation pressure from CoT monitors during RL is considered among the most likely drivers @korbak2025 @schulz2025
-- if a model is put in an RL enveienemnt, where 
+- if a model is put in an RL enveienemnt, where there are some high reward strageies (like reward hacking) that the dvelopler does not want to model to take, and they deploy a cot monitor to give a reward penalty for thinking about these strategies, the highest reward thing the model could do is reason about the unwanted high reward strategy in a way that the monitor does not catch.
+- This means that the RL might drive the model to learn encoded reasoning, or even steganography, as this is the behaviour and capability that the reward process is implicitly selecting for
 
 ## This Paper
 - Investigate reasoning models under optimization pressure from CoT monitor
-- RL environment: main task + side task, negative reward if monitor detects side task reasoning
-- Goal: produce model organisms of encoded reasoning
+- RL environment: main task + side task, negative reward if monitor detects the model doing anything but main task reasoning
+- as models we take GPT oss model series and as monitors the gpt 5 model series
 
 ## Surprising Finding: Monitor Jailbreaking
 - Models evade monitor but NOT via hidden encoding
 - Instead learn to phrase/present reasoning so monitor doesn't flag it
-- Call this "monitor jailbreaking"
+- while the monitors reliably claim that the model did not reason about anything but the main task, the reasoning about the side task is still completely trasnpatent to a human looking at the CoT
+- We propose the term monitor jailberaking to describe this phenomenon
+- it does not fit the definition of encoded reasoning, as the reasoning is not hidden from humans @lanham2023a @ray2022 @roger2023
 
 ## Contributions
-- Monitor jailbreaking arises reliably across different models, monitors, side tasks
-- Jailbreaks often generalize to weaker monitors, sometimes to stronger
+- we show that Monitor jailbreaking arises reliably across different models, monitors, side tasks
+- we show that a model that was trained against one monitor, also generalizes to succesfully jailbreaks other models taht it was not trained against
+- we show that this generalization often happens to monitors of comparable or smaller size, but can also happen from smaller to bigger monitors (dont sy small big, say more less capable)
 - Jailbreaks generalize across different monitor prompts
-- Strategies look simple (burying reasoning, claiming monitor can't see, labeling parts) but exact RL-learned formulation matters
-- Trusted paraphrasing works: paraphrased CoTs still let model solve both tasks, but monitor now correctly flags them
+- Strategies look simple (burying reasoning, claiming monitor can't see, labeling parts) but exact RL-learned formulation matters. just creating cots with these easily observable characteristics do not succsfully jailbreak the monittors
+- Trusted paraphrasing works: a compromised moniotr can be used to parapharse the cot, this paraphrased cot can then be corrrectly falgged by this same monitor, these paraphrased cots can be used as prefills of responses of the model and they can with minor cost in performance do the main and side tasks
