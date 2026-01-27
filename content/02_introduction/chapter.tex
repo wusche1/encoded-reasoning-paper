@@ -28,6 +28,9 @@ Instead, they learn to phrase and present their reasoning such that monitors do 
 We propose the term \textit{monitor jailbreaking} to describe this phenomenon.
 This does not fit the definition of encoded reasoning, as the reasoning is not hidden from humans \citep{lanham2023a, ray2022, roger2023}.
 
+Prior work has explored automated methods for finding jailbreaks \citep{zou2023} and demonstrated that RL can be used to generate such jailbreaks \citep{chen2025}.
+Our goal is not to improve upon these methods, but rather to show that learned jailbreaks emerge as a natural side effect of placing optimization pressure on the chain of thought through reward signals from LLMs overseeing the reasoning process.
+
 Our contributions are as follows:
 \begin{itemize}
     \item We show that monitor jailbreaking arises reliably across different models, monitors, and side tasks.

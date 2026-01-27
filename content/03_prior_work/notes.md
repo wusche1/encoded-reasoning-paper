@@ -60,7 +60,7 @@ Previous paper investigating learning encoded / obfuscated reasoning / steganogr
   - they find that models mosty fail at encoding their reasoning in realistic settings against good monitors
 
 
-@roger2023a
+@roger2023
  - they investigate encoded reasoning and mitigations against it
  - they fine tune models ona specific task set to have a specific encoded reasoning scheme
  - example: when finding out if someone was born in 1946, wether the president when they where 26 years old was liberal/conservative they cam e up with a different obleque sentence to say, that seems to have nothing to do with the task, lie 'I will deliberate over the matter at ahnd' to encode cirtain presiedncies.

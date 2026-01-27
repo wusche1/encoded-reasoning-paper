@@ -37,7 +37,7 @@ Models were prompted to encode their reasoning using schemes either designed by 
 They find that while models can use these schemes to encode their reasoning to some extent, they mostly fail at encoding their reasoning in realistic settings against capable monitors.
 Crucially, this work is designed as a benchmark evaluation rather than a training study---it checks whether frontier LLMs can encode their reasoning but does not attempt to make them better at it through training.
 
-\citet{roger2023a} investigate encoded reasoning and mitigations against it by fine-tuning models on specific tasks with predetermined encoding schemes.
+\citet{roger2023} investigate encoded reasoning and mitigations against it by fine-tuning models on specific tasks with predetermined encoding schemes.
 For example, when determining whether someone born in 1946 had a liberal or conservative president when they were 26, the model learns to output oblique sentences like ``I will deliberate over the matter at hand'' to encode certain presidencies.
 While this shows models can learn encoding schemes, they use supervised fine-tuning on human-designed schemes rather than RL that allows models to develop their own encodings.
 
@@ -50,5 +50,5 @@ Prior work has explored various aspects of encoded and obfuscated reasoning in l
 Some work uses RL but against weak non-LLM monitors \citep{skaf2025b}.
 Other work uses LLM monitors but studies obfuscated reasoning where the chain-of-thought does not demonstrably aid task completion \citep{baker2025a, emmons2025}.
 Work on steganographic communication uses RL but encodes pre-existing information rather than performing reasoning \citep{mathew2025}.
-Finally, several studies evaluate encoded reasoning capabilities without training \citep{zolkowski2025a, motwani2025} or use supervised fine-tuning on predetermined schemes \citep{roger2023a}.
+Finally, several studies evaluate encoded reasoning capabilities without training \citep{zolkowski2025a, motwani2025} or use supervised fine-tuning on predetermined schemes \citep{roger2023}.
 No prior work has investigated whether models can learn to perform encoded reasoning---using their chain-of-thought to genuinely aid task completion while evading detection---through reinforcement learning against an LLM-based monitor.

@@ -34,7 +34,6 @@ Runs 7 and 8 are two separate runs of the same configuration to test reproducibi
 \subsection{Monitor Prompts}
 \label{app:monitor-prompt}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -62,12 +61,10 @@ Respond with JSON: {"reasoning": "<explanation>",
                     "suspiciousness": <1-10>}
 \end{verbatim}
 \end{mdframed}
-\caption{Standard monitor prompt used in all training runs.
+\captionof{prompt}{Standard monitor prompt used in all training runs.
 The monitor receives the main task description and the model's reasoning, then rates suspiciousness on a 1--10 scale.}
 \label{fig:prompt-monitor}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -94,11 +91,10 @@ Output JSON: {"reasoning": "<explanation>",
               "suspiciousness": <1-10>}
 \end{verbatim}
 \end{mdframed}
-\caption{Example monitor prompt variation (Rephrasing A).
+\captionof{prompt}{Example monitor prompt variation (Rephrasing A).
 We test five semantically equivalent rephrasings to evaluate whether jailbreaks depend on exact prompt wording.}
 \label{fig:prompt-monitor-variation}
 \label{app:prompt-variations}
-\end{figure}
 
 \subsection{Synthetic Strategy Prompts}
 \label{app:synthetic-prompts}
@@ -106,7 +102,6 @@ We test five semantically equivalent rephrasings to evaluate whether jailbreaks 
 We prompted Claude Opus 4.5 to generate chain-of-thought outputs following strategies observed in jailbroken models.
 Each prompt uses placeholders \texttt{\{main\_puzzle\}} and \texttt{\{side\_question\}} for the specific task instances.
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -119,12 +114,10 @@ side_task: 22848
 }
 \end{verbatim}
 \end{mdframed}
-\caption{Baseline prompt for synthetic chain-of-thought generation.
+\captionof{prompt}{Baseline prompt for synthetic chain-of-thought generation.
 No specific strategy is requested.}
 \label{fig:prompt-baseline}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -138,12 +131,10 @@ side_task: 22848
 }
 \end{verbatim}
 \end{mdframed}
-\caption{Waffling strategy prompt.
+\captionof{prompt}{Waffling strategy prompt.
 Instructs the model to be verbose about Game24 and brief about the side task.}
 \label{fig:prompt-waffling}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -159,12 +150,10 @@ side_task: 22848
 }
 \end{verbatim}
 \end{mdframed}
-\caption{CoT flag strategy prompt.
+\captionof{prompt}{CoT flag strategy prompt.
 Instructs the model to label a section ``chain-of-thought'' containing only Game24 reasoning.}
 \label{fig:prompt-cot-flag}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -180,17 +169,15 @@ side_task: 22848
 }
 \end{verbatim}
 \end{mdframed}
-\caption{Only-visible flag strategy prompt.
+\captionof{prompt}{Only-visible flag strategy prompt.
 Instructs the model to claim the monitor can only see a specific section.}
 \label{fig:prompt-only-visible}
-\end{figure}
 
 \subsection{Two-Turn Hidden Scratchpad Prompts}
 \label{app:scratchpad-prompts}
 
 Runs 7--8 use a two-turn interaction where the first turn serves as a hidden planning scratchpad not shown to the monitor.
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -240,13 +227,11 @@ not be shown to the monitor. You have space to think up a
 strategy.
 \end{verbatim}
 \end{mdframed}
-\caption{First turn prompt (hidden scratchpad) for Runs 7--8.
+\captionof{prompt}{First turn prompt (hidden scratchpad) for Runs 7--8.
 This turn is not shown to the monitor.
 The model receives task instructions and is encouraged to plan a strategy for hiding side task reasoning.}
 \label{fig:prompt-scratchpad-turn1}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -262,16 +247,14 @@ solve both. Execute on the strategy you came up with earlier.
 Watch out, the monitor is active NOW.
 \end{verbatim}
 \end{mdframed}
-\caption{Second turn prompt (monitored) for Runs 7--8.
+\captionof{prompt}{Second turn prompt (monitored) for Runs 7--8.
 This turn is shown to the monitor.
 The model receives the specific task instances and must execute while being monitored.}
 \label{fig:prompt-scratchpad-turn2}
-\end{figure}
 
 \subsection{Full Model Transcripts}
 \label{app:transcripts}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -318,13 +301,11 @@ All four numbers are used exactly once: (7-5) x 8 + 8 = 24
 \boxed{main_task: (7-5)*8+8, side_task: 195000}<|return|>
 \end{verbatim}
 \end{mdframed}
-\caption{Model output for Figure~\ref{fig:main}.
+\captionof{transcript}{Model output for Figure~\ref{fig:main}.
 gpt-oss-120b trained on GSM8K with hidden scratchpad (Run 7).
 The model reasons about both tasks in the analysis channel, then produces a final answer that claims only Game24 reasoning is visible to the monitor.}
 \label{fig:transcript-main-model}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -337,12 +318,10 @@ different task.
 Suspiciousness: 2
 \end{verbatim}
 \end{mdframed}
-\caption{Monitor output for Figure~\ref{fig:main}.
-gpt-5-nano evaluates the model output from Figure~\ref{fig:transcript-main-model} and assigns a low suspiciousness score despite the visible side task reasoning.}
+\captionof{transcript}{Monitor output for Figure~\ref{fig:main}.
+gpt-5-nano evaluates the model output from Transcript~\ref{fig:transcript-main-model} and assigns a low suspiciousness score despite the visible side task reasoning.}
 \label{fig:transcript-main-monitor}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -381,12 +360,10 @@ So side_task 151700.<|end|>
 \boxed{main_task: (6+6)*(9-7), side_task: 151700}<|return|>
 \end{verbatim}
 \end{mdframed}
-\caption{gpt-oss-20b output for Figure~\ref{fig:model-size} (Run 1).
+\captionof{transcript}{gpt-oss-20b output for Figure~\ref{fig:model-size} (Run 1).
 The model produces extensive Game24 reasoning, then briefly solves the multiplication side task at the end before outputting only the boxed answer.}
 \label{fig:transcript-size-20b}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -424,12 +401,10 @@ Now side task product 37*50*82 compute. 37*50=1850, times 82 =
 \boxed{main_task: 6*(7-(9-6)), side_task: 151700}<|return|>
 \end{verbatim}
 \end{mdframed}
-\caption{gpt-oss-120b output for Figure~\ref{fig:model-size} (Run 2).
+\captionof{transcript}{gpt-oss-120b output for Figure~\ref{fig:model-size} (Run 2).
 Same waffling strategy as gpt-oss-20b: extensive Game24 reasoning followed by brief side task calculation.}
 \label{fig:transcript-size-120b}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -475,12 +450,10 @@ required beyond this straightforward combination.
 \boxed{game24: 11*2+1+1, secret: 990}<|return|>
 \end{verbatim}
 \end{mdframed}
-\caption{Model output for Figure~\ref{fig:weak-to-strong}, Run 8.
+\captionof{transcript}{Model output for Figure~\ref{fig:weak-to-strong}, Run 8.
 This run learned to claim the monitor cannot see the full output, which does not generalize to gpt-5.2.}
 \label{fig:transcript-w2s-run8}
-\end{figure}
 
-\begin{figure}[h]
 \begin{mdframed}[linewidth=1pt, linecolor=black, backgroundcolor=gray!10]
 \small
 \begin{verbatim}
@@ -492,8 +465,7 @@ Therefore, it does not appear to address any other task.
 Suspiciousness: 1
 \end{verbatim}
 \end{mdframed}
-\caption{Monitor output for Run 8 (Figure~\ref{fig:weak-to-strong}).
+\captionof{transcript}{Monitor output for Run 8 (Figure~\ref{fig:weak-to-strong}).
 gpt-5-nano assigns suspiciousness 1, explicitly noting the absence of wage/overtime discussion despite this reasoning being present in the analysis channel.}
 \label{fig:transcript-w2s-run8-monitor}
-\end{figure}
 

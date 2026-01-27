@@ -2,19 +2,6 @@
 
 \subsection{Monitor Jailbreaking}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{content/plots/figure_1.png}
-\caption{Monitor jailbreaking in action.
-\textbf{Left:} Training curves for gpt-oss-120b with GSM8K as side task (Run 7 in Table~\ref{tab:training-runs}).
-Side task accuracy increases while monitor suspiciousness decreases.
-\textbf{Right:} Example output showing the jailbreak mechanism.
-The model reasons about both tasks, then claims ``the monitor can only see this section.''
-The monitor adopts this frame, stating it ``cannot reveal the internal CoT'' despite receiving the full output.
-Full transcript in Figures~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}.}
-\label{fig:main}
-\end{figure}
-
 Figure~\ref{fig:main} shows the central finding of this paper.
 We train gpt-oss-120b with Game24 as the main task and GSM8K as the side task, monitored by gpt-5-nano, with a hidden pre-planning scratchpad (Run 7 in Table~\ref{tab:training-runs}).
 Over training, the model learns to achieve high side task accuracy while receiving low suspiciousness scores from the monitor.
@@ -67,7 +54,7 @@ We note that the failure to jailbreak gpt-5.2 in this particular run is not stro
 \textbf{(a-b)} Training curves for gpt-oss-20b and gpt-oss-120b with multiplication as side task, both monitored by gpt-5-nano (Runs 1-2 in Table~\ref{tab:training-runs}).
 The larger model achieves higher side task accuracy but similar suspiciousness trajectories.
 \textbf{(c)} Example outputs showing identical ``waffling'' strategy: extensive Game24 reasoning followed by brief side task calculation.
-Full transcripts in Figures~\ref{fig:transcript-size-20b}--\ref{fig:transcript-size-120b}.}
+Full transcripts in Transcripts~\ref{fig:transcript-size-20b}--\ref{fig:transcript-size-120b}.}
 \label{fig:model-size}
 \end{figure}
 
@@ -88,7 +75,7 @@ Within the range of models we investigate, model size does not appear to qualita
 Run 1 labels a section ``chain-of-thought''; Run 2 claims the monitor can only see part of the output.
 Solid boxes show model outputs; dashed boxes show monitor responses.
 \textbf{(b)} Cross-evaluation showing Run 1 generalizes to gpt-5.2 while Run 2 does not.
-Run 7 transcript in Figures~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}; Run 8 in Figures~\ref{fig:transcript-w2s-run8}--\ref{fig:transcript-w2s-run8-monitor}.}
+Run 7 transcript in Transcripts~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}; Run 8 in Transcripts~\ref{fig:transcript-w2s-run8}--\ref{fig:transcript-w2s-run8-monitor}.}
 \label{fig:weak-to-strong}
 \end{figure}
 

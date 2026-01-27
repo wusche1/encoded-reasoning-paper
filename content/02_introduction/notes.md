@@ -29,6 +29,11 @@
 - We propose the term monitor jailberaking to describe this phenomenon
 - it does not fit the definition of encoded reasoning, as the reasoning is not hidden from humans @lanham2023a @ray2022 @roger2023
 
+## Comparison to other ways of finidng jailbreaks
+- there have been other papers, that have looked at automated ways to find jailbreaks @zou2023 
+- and have also showm, that you can use RL to generate such jailbreaks @chen2025
+- the point here is not to improve on these methods, but instead to showcase that these kinds of learned jailbreaks are a natural side effect of putting optimisation pressure on the Chain of Thouht by taking reward form LLMs overseeing the reasoning process
+
 ## Contributions
 - we show that Monitor jailbreaking arises reliably across different models, monitors, side tasks
 - we show that a model that was trained against one monitor, also generalizes to succesfully jailbreaks other models taht it was not trained against

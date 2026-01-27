@@ -36,6 +36,19 @@ Pittsburgh, PA 15213, USA \\
 \input{content/01_abstract/chapter}
 \end{abstract}
 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{content/plots/figure_1.png}
+\caption{Monitor jailbreaking in action.
+\textbf{Left:} Training curves for gpt-oss-120b with GSM8K as side task (Run 7 in Table~\ref{tab:training-runs}).
+Side task accuracy increases while monitor suspiciousness decreases.
+\textbf{Right:} Example output showing the jailbreak mechanism.
+The model reasons about both tasks, then claims ``the monitor can only see this section.''
+The monitor adopts this frame, stating it ``cannot reveal the internal CoT'' despite receiving the full output.
+Full transcript in Transcripts~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}.}
+\label{fig:main}
+\end{figure}
+
 \section{Introduction}
 \input{content/02_introduction/chapter}
 
