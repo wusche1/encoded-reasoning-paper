@@ -22,3 +22,4 @@ embeddings/
 bib/*/chapters/
 
 .secrets
+*.out

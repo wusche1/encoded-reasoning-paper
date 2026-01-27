@@ -41,6 +41,23 @@ python3 .claude/skills/zotero/scripts/add-paper.py <arxiv-url-or-id> [collection
 
 Adds a new paper from arXiv to your library with PDF. Accepts full URLs or just the arXiv ID (e.g., `2412.14093`).
 
+### Add Paper with Manual Metadata
+
+```bash
+python3 .claude/skills/zotero/scripts/add-paper-manual.py \
+  --pdf "URL_TO_PDF" \
+  --title "Paper Title" \
+  --authors "First Author, Second Author" \
+  --year "2025" \
+  [--url "URL_TO_PAPER_PAGE"] \
+  [--abstract "Abstract text"] \
+  [--type report|preprint|journalArticle|conferencePaper|webpage] \
+  [--publisher "Institution Name"] \
+  [--collection "collection-name"]
+```
+
+Adds a paper with manually specified metadata. Use for non-arXiv papers like system cards and technical reports.
+
 ### Delete Papers
 
 ```bash

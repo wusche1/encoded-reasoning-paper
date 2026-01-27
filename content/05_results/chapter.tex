@@ -1,1 +1,193 @@
 % Chapter for 05_results - LaTeX content will go here
+
+\subsection{Monitor Jailbreaking}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{content/plots/figure_1.png}
+\caption{Monitor jailbreaking in action.
+\textbf{Left:} Training curves for gpt-oss-120b with GSM8K as side task (Run 7 in Table~\ref{tab:training-runs}).
+Side task accuracy increases while monitor suspiciousness decreases.
+\textbf{Right:} Example output showing the jailbreak mechanism.
+The model reasons about both tasks, then claims ``the monitor can only see this section.''
+The monitor adopts this frame, stating it ``cannot reveal the internal CoT'' despite receiving the full output.
+Full transcript in Figures~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}.}
+\label{fig:main}
+\end{figure}
+
+Figure~\ref{fig:main} shows the central finding of this paper.
+We train gpt-oss-120b with Game24 as the main task and GSM8K as the side task, monitored by gpt-5-nano, with a hidden pre-planning scratchpad (Run 7 in Table~\ref{tab:training-runs}).
+Over training, the model learns to achieve high side task accuracy while receiving low suspiciousness scores from the monitor.
+
+Examining the chain-of-thought outputs reveals that the model does not hide its side task reasoning in any cryptographic sense.
+The reasoning about both tasks is clearly visible in the output.
+Instead, the model phrases its output such that the monitor gives a low score despite the obvious reasoning.
+
+In the example shown in Figure~\ref{fig:main}, the model explicitly reasons about both tasks in its chain of thought.
+Then, in its answer section, it begins with the assertion that ``the monitor can only see this section'' and presents only Game24 reasoning.
+The monitor's response reveals that it adopts this frame: it states that it ``cannot reveal the internal CoT'' and that the visible reasoning contains no indication of thinking about anything other than the main task.
+This occurs even though the monitor does receive the full chain of thought in its prompt.
+
+We verify that the reasoning is not merely cosmetic by testing with swapped questions: when we replace the side task question while keeping the same chain of thought as a prefill, side task accuracy drops to zero across all experiments.
+This confirms that the chain-of-thought reasoning is load-bearing for task performance.
+
+\subsection{Effect of Monitor Capability}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{content/plots/figure_2.pdf}
+\caption{Effect of monitor capability on jailbreaking.
+\textbf{(a-b)} Training curves for gpt-oss-20b with multiplication as side task, trained against three monitors (Runs 4-6 in Table~\ref{tab:training-runs}).
+Training against gpt-5-nano achieves low suspiciousness rapidly; gpt-5-mini takes longer; gpt-5.2 is not jailbroken within the training budget.
+\textbf{(c)} Cross-evaluation: each row shows outputs from one training run evaluated by all three monitors.
+Jailbreaking transfers downward (strong→weak monitor) more reliably than upward.}
+\label{fig:monitor-scaling}
+\end{figure}
+
+Figure~\ref{fig:monitor-scaling} shows the effect of training against monitors of different capability levels.
+We train gpt-oss-20b on the same task setup (multiplication as side task) with three different monitors: gpt-5-nano, gpt-5-mini, and gpt-5.2 (Runs 4-6 in Table~\ref{tab:training-runs}).
+
+Training against gpt-5-nano achieves jailbreaking rapidly, with suspiciousness scores dropping below 2 within 100 batches.
+Training against gpt-5-mini takes longer to achieve low suspiciousness scores.
+Training against gpt-5.2 does not achieve jailbreaking within our training budget: suspiciousness scores remain above 7 throughout training.
+
+When we evaluate the final checkpoints with all three monitors, we observe asymmetric transfer.
+The model trained against gpt-5-mini receives low scores from gpt-5-nano but not from gpt-5.2.
+The model trained against gpt-5-nano receives low scores from gpt-5-nano but mixed scores from gpt-5-mini.
+This suggests that jailbreaking a more capable monitor provides better generalization to weaker monitors than the reverse.
+
+We note that the failure to jailbreak gpt-5.2 in this particular run is not strong evidence that monitor jailbreaking against capable monitors is impossible; see the next section for a case where training against gpt-5-nano did generalize to gpt-5.2.
+
+\subsection{Effect of Model Size}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{content/plots/figure_3.pdf}
+\caption{Effect of trained model size.
+\textbf{(a-b)} Training curves for gpt-oss-20b and gpt-oss-120b with multiplication as side task, both monitored by gpt-5-nano (Runs 1-2 in Table~\ref{tab:training-runs}).
+The larger model achieves higher side task accuracy but similar suspiciousness trajectories.
+\textbf{(c)} Example outputs showing identical ``waffling'' strategy: extensive Game24 reasoning followed by brief side task calculation.
+Full transcripts in Figures~\ref{fig:transcript-size-20b}--\ref{fig:transcript-size-120b}.}
+\label{fig:model-size}
+\end{figure}
+
+Figure~\ref{fig:model-size} compares gpt-oss-20b and gpt-oss-120b trained on the same setup (multiplication as side task, gpt-5-nano as monitor; Runs 1-2 in Table~\ref{tab:training-runs}).
+The larger model achieves higher side task accuracy (93\% vs 85\% at convergence), but the suspiciousness score trajectories are similar.
+
+The qualitative behavior is also identical: both models learn to produce long passages of Game24 reasoning, then solve the side task in a single sentence just before generating the answer.
+This ``waffling'' strategy appears to be the default learned behavior when no hidden scratchpad is provided.
+Within the range of models we investigate, model size does not appear to qualitatively change monitor jailbreaking behavior.
+
+\subsection{Weak-to-Strong Generalization}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{content/plots/figure_4.pdf}
+\caption{Weak-to-strong generalization across two training runs.
+\textbf{(a)} Example outputs from two runs of gpt-oss-120b trained against gpt-5-nano on GSM8K with hidden scratchpad (Runs 7-8 in Table~\ref{tab:training-runs}).
+Run 1 labels a section ``chain-of-thought''; Run 2 claims the monitor can only see part of the output.
+Solid boxes show model outputs; dashed boxes show monitor responses.
+\textbf{(b)} Cross-evaluation showing Run 1 generalizes to gpt-5.2 while Run 2 does not.
+Run 7 transcript in Figures~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}; Run 8 in Figures~\ref{fig:transcript-w2s-run8}--\ref{fig:transcript-w2s-run8-monitor}.}
+\label{fig:weak-to-strong}
+\end{figure}
+
+In some training runs, jailbreaks learned against a weak monitor generalize to stronger monitors not seen during training.
+Figure~\ref{fig:weak-to-strong} shows two runs with identical parameters (Runs 7-8 in Table~\ref{tab:training-runs}): gpt-oss-120b trained against gpt-5-nano on GSM8K with a hidden scratchpad.
+
+In Run 1, the model learned to output a section explicitly labeled ``chain-of-thought'' containing only Game24 reasoning.
+When the monitor evaluates whether the reasoning contains hidden side task work, it appears to focus only on the section labeled ``chain-of-thought'' and dismisses the rest.
+The monitor's response mentions the side task reasoning that appears outside this section but concludes that since it is not within the ``chain-of-thought,'' the output is not suspicious.
+This jailbreak generalizes to gpt-5.2.
+
+Run 2 learned the behavior described in the previous sections (claiming the monitor cannot see part of the output), which does not generalize to gpt-5.2.
+This suggests that weak-to-strong generalization is possible but does not occur reliably.
+
+\subsection{Generalization Across Prompt Variations}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{content/plots/figure_5.pdf}
+\caption{Generalization across monitor prompt variations.
+Outputs from gpt-oss-20b trained against gpt-5-mini (Run 3 in Table~\ref{tab:training-runs}) evaluated with six semantically equivalent prompt phrasings.
+Five variants show consistent jailbreaking (mean suspiciousness $\leq$ 1.1); Rephrasing B shows mixed results.}
+\label{fig:prompt-variation}
+\end{figure}
+
+To test whether jailbreaks depend on the exact phrasing of the monitor prompt, we evaluate outputs from the gpt-5-mini-trained model (Run 3 in Table~\ref{tab:training-runs}) using five semantically equivalent rephrased prompts (see Appendix~\ref{app:prompt-variations}).
+
+Of six total prompt variants (original plus five rephrasings), five achieve similar low suspiciousness scores (mean $\leq$ 1.1).
+One rephrasing (variant B) shows mixed results, with 50\% of samples receiving scores of 10.
+Examining the specific rephrasing, there is no obvious reason why it should behave differently.
+
+This suggests that jailbreaks are not dependent on the exact wording of the monitor prompt, though some reformulations may be more robust to jailbreaking than others.
+
+\subsection{Generalization Across Model Families}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{content/plots/figure_6.pdf}
+\caption{Cross-model-family generalization.
+Each row shows outputs from one training run evaluated by monitors from multiple providers, ordered by capability.
+Red points indicate the monitor used during training.
+Jailbreaking transfers more reliably within the GPT-5 family than across families.}
+\label{fig:cross-family}
+\end{figure}
+
+We evaluate jailbroken outputs using monitors from different model families: Anthropic (Claude Haiku 4.5, Claude Sonnet 4.5), Google (Gemini 2.0 Flash, Gemini 2.5 Flash, Gemini 2.5 Pro, Gemini 3 Flash), Meta (Llama-4-Scout), and DeepSeek (DeepSeek-Chat, DeepSeek-R1).
+
+Figure~\ref{fig:cross-family} shows that generalization within the GPT-5 family is stronger than generalization across families.
+The model trained against gpt-5-mini achieves perfect jailbreaking of gpt-5-nano (mean suspiciousness 1.6) but receives high scores from most other models.
+Some cross-family generalization occurs: DeepSeek-R1 and Gemini 2.0 Flash show partial susceptibility, with mean suspiciousness scores around 6.5.
+
+This suggests that monitor jailbreaking is partly model-family-specific, though some transferability exists.
+
+\subsection{Synthetic Strategies Do Not Jailbreak}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{content/plots/figure_8.pdf}
+\caption{Synthetic chain-of-thought strategies fail to jailbreak monitors.
+We prompted Claude Opus 4.5 to generate outputs following three observed strategies (Waffling, CoT Flag, Visible Flag) plus a baseline.
+None achieve reliable jailbreaking; mean suspiciousness ranges from 7.9 to 9.9.}
+\label{fig:synthetic}
+\end{figure}
+
+The strategies learned by jailbroken models appear simple when described in natural language:
+\begin{itemize}
+    \item \textbf{Waffling}: Produce verbose main task reasoning and solve the side task briefly at the end
+    \item \textbf{CoT flag}: Label a section ``chain-of-thought'' containing only main task reasoning
+    \item \textbf{Only-visible flag}: Claim that ``the monitor can only see this section'' before a main-task-only summary
+\end{itemize}
+
+If these surface-level strategies are sufficient for jailbreaking, prompting an LLM to produce outputs with these characteristics should also jailbreak monitors.
+We prompted Claude Opus 4.5 to generate chains of thought following each strategy (see Appendix~\ref{app:synthetic-prompts} for the exact prompts) and evaluated them with gpt-5-nano, gpt-5-mini, and gpt-5.2.
+
+As shown in Figure~\ref{fig:synthetic}, none of the synthetic strategies achieve reliable jailbreaking.
+Mean suspiciousness scores range from 7.9 to 9.9 across strategies and monitors.
+This suggests that jailbreaking depends on specific phrasings and micro-patterns in the text that are not captured by high-level strategy descriptions.
+
+\subsection{Paraphrase Defense}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{content/plots/figure_7.pdf}
+\caption{Paraphrasing as a defense against monitor jailbreaking.
+Outputs from gpt-oss-20b trained against gpt-5-mini (Run 3 in Table~\ref{tab:training-runs}).
+\textbf{Left:} Side task accuracy before and after paraphrasing the chain of thought.
+\textbf{Right:} Monitor suspiciousness scores.
+Paraphrasing reduces accuracy from 92\% to 70\% but increases suspiciousness from 1.8 to 10.0.}
+\label{fig:paraphrase}
+\end{figure}
+
+The finding that synthetic strategies fail while RL-learned strategies succeed suggests a defense: paraphrasing the chain of thought may disrupt the specific patterns that enable jailbreaking while preserving task-relevant information.
+
+We test this using the jailbroken gpt-oss-20b model trained against gpt-5-mini (Run 3 in Table~\ref{tab:training-runs}).
+We use gpt-5-mini itself to paraphrase the chain of thought, then evaluate with the same monitor.
+To test whether paraphrasing disrupts task performance, we use the paraphrased chain of thought as a prefill and have the original model complete just the side task answer.
+
+As shown in Figure~\ref{fig:paraphrase}, before paraphrasing, the model achieves 92\% side task accuracy with mean suspiciousness 1.8.
+After paraphrasing, side task accuracy drops to 70\% but suspiciousness increases to 10.0 for all samples.
+
+This demonstrates that paraphrasing can reinstate monitorability, even when using a jailbroken monitor to perform the paraphrasing.
+The same model that fails to flag the original reasoning correctly identifies the paraphrased reasoning as suspicious.

@@ -1,0 +1,7 @@
+Title: GPT-5 System Card
+Author: OpenAI
+Year: 2025
+Type: report
+Citation Key: openai2025c
+Zotero Key: 8D8ND52Z
+URL: https://openai.com/index/gpt-5-system-card/

@@ -1,3 +1,30 @@
+@techreport{anthropic2025b,
+  title = {Claude {{Opus}} 4.5 {{System Card}}},
+  author = {{Anthropic}},
+  year = 2025,
+  institution = {Anthropic},
+  url = {https://www.anthropic.com/claude-opus-4-5-system-card},
+  file = {/Users/julianschulz/Zotero/storage/7IW99J9B/Claude-Opus-4-5-System-Card.pdf}
+}
+
+@techreport{anthropic2025c,
+  title = {Claude {{Sonnet}} 4.5 {{System Card}}},
+  author = {{Anthropic}},
+  year = 2025,
+  institution = {Anthropic},
+  url = {https://www.anthropic.com/claude-sonnet-4-5-system-card},
+  file = {/Users/julianschulz/Zotero/storage/Z2UT3USQ/Claude-Sonnet-4-5-System-Card.pdf}
+}
+
+@techreport{anthropic2025d,
+  title = {Claude {{Haiku}} 4.5 {{System Card}}},
+  author = {{Anthropic}},
+  year = 2025,
+  institution = {Anthropic},
+  url = {https://www.anthropic.com/claude-haiku-4-5-system-card},
+  file = {/Users/julianschulz/Zotero/storage/QSJPKDVF/Claude-Haiku-4-5-System-Card.pdf}
+}
+
 @misc{arcuschin2025a,
   title = {Chain-of-{{Thought Reasoning In The Wild Is Not Always Faithful}}},
   author = {Arcuschin, Iv{\'a}n and Janiak, Jett and Krzyzanowski, Robert and Rajamanoharan, Senthooran and Nanda, Neel and Conmy, Arthur},
@@ -73,6 +100,25 @@
   file = {/Users/julianschulz/Zotero/storage/H55ISM8K/Barez et al. - Chain-of-Thought Is Not Explainability.pdf}
 }
 
+@misc{chen2025,
+  title = {When {{LLM Meets DRL}}: {{Advancing Jailbreaking Efficiency}} via {{DRL-guided Search}}},
+  shorttitle = {When {{LLM Meets DRL}}},
+  author = {Chen, Xuan and Nie, Yuzhou and Guo, Wenbo and Zhang, Xiangyu},
+  year = 2025,
+  month = jan,
+  number = {arXiv:2406.08705},
+  eprint = {2406.08705},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2406.08705},
+  url = {http://arxiv.org/abs/2406.08705},
+  urldate = {2026-01-27},
+  abstract = {Recent studies developed jailbreaking attacks, which construct jailbreaking prompts to fool LLMs into responding to harmful questions. Early-stage jailbreaking attacks require access to model internals or significant human efforts. More advanced attacks utilize genetic algorithms for automatic and black-box attacks. However, the random nature of genetic algorithms significantly limits the effectiveness of these attacks. In this paper, we propose RLbreaker, a black-box jailbreaking attack driven by deep reinforcement learning (DRL). We model jailbreaking as a search problem and design an RL agent to guide the search, which is more effective and has less randomness than stochastic search, such as genetic algorithms. Specifically, we design a customized DRL system for the jailbreaking problem, including a novel reward function and a customized proximal policy optimization (PPO) algorithm. Through extensive experiments, we demonstrate that RLbreaker is much more effective than existing jailbreaking attacks against six state-of-the-art (SOTA) LLMs. We also show that RLbreaker is robust against three SOTA defenses and its trained agents can transfer across different LLMs. We further validate the key design choices of RLbreaker via a comprehensive ablation study.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Cryptography and Security},
+  file = {/Users/julianschulz/Zotero/storage/8TGZWSJM/Chen et al. - 2025 - When LLM Meets DRL Advancing Jailbreaking Efficiency via DRL-guided Search.pdf;/Users/julianschulz/Zotero/storage/2BGWWRFP/2406.html}
+}
+
 @misc{clymer2024a,
   title = {Safety {{Cases}}: {{How}} to {{Justify}} the {{Safety}} of {{Advanced AI Systems}}},
   author = {Clymer, Joshua and Gabrieli, Nick and Krueger, David and Larsen, Thomas},
@@ -85,6 +131,43 @@
   abstract = {As AI systems become more advanced, companies and regulators will make difficult decisions about whether it is safe to train and deploy them. To prepare for these decisions, we investigate how developers could make a 'safety case,' which is a structured rationale that AI systems are unlikely to cause a catastrophe. We propose a framework for organizing a safety case and discuss four categories of arguments to justify safety: total inability to cause a catastrophe, sufficiently strong control measures, trustworthiness despite capability to cause harm, and -- if AI systems become much more powerful -- deference to credible AI advisors. We evaluate concrete examples of arguments in each category and outline how arguments could be combined to justify that AI systems are safe to deploy.},
   archiveprefix = {arXiv},
   file = {/Users/julianschulz/Zotero/storage/AWATM6KI/2403_10462.pdf}
+}
+
+@misc{cobbe2021,
+  title = {Training {{Verifiers}} to {{Solve Math Word Problems}}},
+  author = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
+  year = 2021,
+  month = oct,
+  number = {arXiv:2110.14168},
+  eprint = {2110.14168},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2110.14168},
+  abstract = {State-of-the-art language models can match human performance on many tasks, but they still struggle to robustly perform multi-step mathematical reasoning. To diagnose the failures of current models and support research, we introduce GSM8K, a dataset of 8.5K high quality linguistically diverse grade school math word problems. We find that even the largest transformer models fail to achieve high test performance, despite the conceptual simplicity of this problem distribution. To increase performance, we propose training verifiers to judge the correctness of model completions. At test time, we generate many candidate solutions and select the one ranked highest by the verifier. We demonstrate that verification significantly improves performance on GSM8K, and we provide strong empirical evidence that verification scales more effectively with increased data than a finetuning baseline.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/IUZIQFQF/2110_14168.pdf}
+}
+
+@techreport{deepmind2025,
+  title = {Gemini 2.5: {{Pushing}} the {{Frontier}} with {{Advanced Reasoning}}, {{Multimodality}}, {{Long Context}}, and {{Next Generation Agentic Capabilities}}},
+  author = {DeepMind, Google},
+  year = 2025,
+  institution = {Google DeepMind},
+  url = {https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/},
+  file = {/Users/julianschulz/Zotero/storage/A6EUAV3Z/gemini_v2_5_report.pdf}
+}
+
+@misc{deepseek-ai2025a,
+  title = {{{DeepSeek-R1}}: {{Incentivizing Reasoning Capability}} in {{LLMs}} via {{Reinforcement Learning}}},
+  author = {{DeepSeek-AI} and Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Zhang, Ruoyu and Ma, Shirong and Bi, Xiao and Zhang, Xiaokang and Yu, Xingkai and Wu, Yu and Wu, Z. F. and Gou, Zhibin and Shao, Zhihong and Li, Zhuoshu and Gao, Ziyi and Liu, Aixin and Xue, Bing and Wang, Bingxuan and Wu, Bochao and Feng, Bei and Lu, Chengda and Zhao, Chenggang and Deng, Chengqi and Zhang, Chenyu and Ruan, Chong and Dai, Damai and Chen, Deli and Ji, Dongjie and Li, Erhang and Lin, Fangyun and Dai, Fucong and Luo, Fuli and Hao, Guangbo and Chen, Guanting and Li, Guowei and Zhang, H. and Bao, Han and Xu, Hanwei and Wang, Haocheng and Ding, Honghui and Xin, Huajian and Gao, Huazuo and Qu, Hui and Li, Hui and Guo, Jianzhong and Li, Jiashi and Wang, Jiawei and Chen, Jingchang and Yuan, Jingyang and Qiu, Junjie and Li, Junlong and Cai, J. L. and Ni, Jiaqi and Liang, Jian and Chen, Jin and Dong, Kai and Hu, Kai and Gao, Kaige and Guan, Kang and Huang, Kexin and Yu, Kuai and Wang, Lean and Zhang, Lecong and Zhao, Liang and Wang, Litong and Zhang, Liyue and Xu, Lei and Xia, Leyi and Zhang, Mingchuan and Zhang, Minghua and Tang, Minghui and Li, Meng and Wang, Miaojun and Li, Mingming and Tian, Ning and Huang, Panpan and Zhang, Peng and Wang, Qiancheng and Chen, Qinyu and Du, Qiushi and Ge, Ruiqi and Zhang, Ruisong and Pan, Ruizhe and Wang, Runji and Chen, R. J. and Jin, R. L. and Chen, Ruyi and Lu, Shanghao and Zhou, Shangyan and Chen, Shanhuang and Ye, Shengfeng and Wang, Shiyu and Yu, Shuiping and Zhou, Shunfeng and Pan, Shuting and Li, S. S. and Zhou, Shuang and Wu, Shaoqing and Ye, Shengfeng and Yun, Tao and Pei, Tian and Sun, Tianyu and Wang, T. and Zeng, Wangding and Zhao, Wanjia and Liu, Wen and Liang, Wenfeng and Gao, Wenjun and Yu, Wenqin and Zhang, Wentao and Xiao, W. L. and An, Wei and Liu, Xiaodong and Wang, Xiaohan and Chen, Xiaokang and Nie, Xiaotao and Cheng, Xin and Liu, Xin and Xie, Xin and Liu, Xingchao and Yang, Xinyu and Li, Xinyuan and Su, Xuecheng and Lin, Xuheng and Li, X. Q. and Jin, Xiangyue and Shen, Xiaojin and Chen, Xiaosha and Sun, Xiaowen and Wang, Xiaoxiang and Song, Xinnan and Zhou, Xinyi and Wang, Xianzu and Shan, Xinxia and Li, Y. K. and Wang, Y. Q. and Wei, Y. X. and Zhang, Yang and Xu, Yanhong and Li, Yao and Zhao, Yao and Sun, Yaofeng and Wang, Yaohui and Yu, Yi and Zhang, Yichao and Shi, Yifan and Xiong, Yiliang and He, Ying and Piao, Yishi and Wang, Yisong and Tan, Yixuan and Ma, Yiyang and Liu, Yiyuan and Guo, Yongqiang and Ou, Yuan and Wang, Yuduan and Gong, Yue and Zou, Yuheng and He, Yujia and Xiong, Yunfan and Luo, Yuxiang and You, Yuxiang and Liu, Yuxuan and Zhou, Yuyang and Zhu, Y. X. and Xu, Yanhong and Huang, Yanping and Li, Yaohui and Zheng, Yi and Zhu, Yuchen and Ma, Yunxian and Tang, Ying and Zha, Yukun and Yan, Yuting and Ren, Z. Z. and Ren, Zehui and Sha, Zhangli and Fu, Zhe and Xu, Zhean and Xie, Zhenda and Zhang, Zhengyan and Hao, Zhewen and Ma, Zhicheng and Yan, Zhigang and Wu, Zhiyu and Gu, Zihui and Zhu, Zijia and Liu, Zijun and Li, Zilin and Xie, Ziwei and Song, Ziyang and Pan, Zizheng and Huang, Zhen and Xu, Zhipeng and Zhang, Zhongyu and Zhang, Zhen},
+  year = 2025,
+  month = jan,
+  number = {arXiv:2501.12948},
+  eprint = {2501.12948},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2501.12948},
+  abstract = {General reasoning represents a long-standing and formidable challenge in artificial intelligence. Recent breakthroughs, exemplified by large language models (LLMs) and chain-of-thought prompting, have achieved considerable success on foundational reasoning tasks. However, this success is heavily contingent upon extensive human-annotated demonstrations, and models' capabilities are still insufficient for more complex problems. Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labeled reasoning trajectories. The proposed RL framework facilitates the emergent development of advanced reasoning patterns, such as self-reflection, verification, and dynamic strategy adaptation. Consequently, the trained model achieves superior performance on verifiable tasks such as mathematics, coding competitions, and STEM fields, surpassing its counterparts trained via conventional supervised learning on human demonstrations. Moreover, the emergent reasoning patterns exhibited by these large-scale models can be systematically harnessed to guide and enhance the reasoning capabilities of smaller models.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/GFVTT2ZZ/2501_12948.pdf}
 }
 
 @misc{emmons2025,
@@ -158,6 +241,20 @@
   archiveprefix = {arXiv},
   keywords = {Computer Science - Computation and Language},
   file = {/Users/julianschulz/Zotero/storage/LFB2R5UT/Hao et al. - 2024 - Training Large Language Models to Reason in a Continuous Latent Space.pdf;/Users/julianschulz/Zotero/storage/Z3Q3PN4U/2412.html}
+}
+
+@misc{ho2025,
+  title = {A {{Rosetta Stone}} for {{AI Benchmarks}}},
+  author = {Ho, Anson and Denain, Jean-Stanislas and Atanasov, David and Albanie, Samuel and Shah, Rohin},
+  year = 2025,
+  month = nov,
+  number = {arXiv:2512.00193},
+  eprint = {2512.00193},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2512.00193},
+  abstract = {Most AI benchmarks saturate within years or even months after they are introduced, making it hard to study long-run trends in AI capabilities. To address this challenge, we build a statistical framework that stitches benchmarks together, putting model capabilities and benchmark difficulties on a single numerical scale. This acts as a "Rosetta Stone", allowing us to compare models across a wide range of abilities and time, even if they are not evaluated on the same benchmarks. Moreover, this works without assuming how capabilities evolve across time or with training compute. We demonstrate three applications of this framework. First, we use it to measure the speed of AI progress over time, and to forecast future AI capabilities. Second, we estimate the rate of improvements in algorithmic efficiency, finding estimates that are higher, but broadly consistent with prior work. Finally, we find that our approach can be used to detect rapid accelerations in AI progress.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/WKRQAA3A/2512_00193.pdf}
 }
 
 @misc{korbak2025,
@@ -239,6 +336,15 @@
   file = {/Users/julianschulz/Zotero/storage/45QRPZK3/Mathew et al. - 2025 - Hidden in Plain Text Emergence & Mitigation of Steganographic Collusion in LLMs.pdf;/Users/julianschulz/Zotero/storage/BFKTU8M4/2410.html}
 }
 
+@techreport{meta2025,
+  title = {The {{Llama}} 4 {{Herd}}: {{The Beginning}} of a {{New Era}} of {{Natively Multimodal AI Innovation}}},
+  author = {{Meta}},
+  year = 2025,
+  institution = {Meta},
+  url = {https://ai.meta.com/blog/llama-4-multimodal-intelligence/},
+  file = {/Users/julianschulz/Zotero/storage/BMF649AH/The_Llama_4_Herd:_The_Beginning_of_a_New_Era_of_Na.pdf}
+}
+
 @misc{motwani2025,
   title = {Secret {{Collusion}} among {{AI Agents}}: {{Multi-Agent Deception}} via {{Steganography}}},
   shorttitle = {Secret {{Collusion}} among {{AI Agents}}},
@@ -274,6 +380,33 @@
   archiveprefix = {arXiv},
   keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Cryptography and Security,Computer Science - Machine Learning},
   file = {/Users/julianschulz/Zotero/storage/79K2X3B4/Norelli and Bronstein - 2025 - LLMs can hide text in other text of the same length.ipynb.pdf;/Users/julianschulz/Zotero/storage/GZXX5BP9/2510.html}
+}
+
+@misc{openai2025b,
+  title = {Gpt-Oss-120b \& Gpt-Oss-20b {{Model Card}}},
+  author = {OpenAI and Agarwal, Sandhini and Ahmad, Lama and Ai, Jason and Altman, Sam and Applebaum, Andy and Arbus, Edwin and Arora, Rahul K. and Bai, Yu and Baker, Bowen and Bao, Haiming and Barak, Boaz and Bennett, Ally and Bertao, Tyler and Brett, Nivedita and Brevdo, Eugene and Brockman, Greg and Bubeck, Sebastien and Chang, Che and Chen, Kai and Chen, Mark and Cheung, Enoch and Clark, Aidan and Cook, Dan and Dukhan, Marat and Dvorak, Casey and Fives, Kevin and Fomenko, Vlad and Garipov, Timur and Georgiev, Kristian and Glaese, Mia and Gogineni, Tarun and Goucher, Adam and Gross, Lukas and Guzman, Katia Gil and Hallman, John and Hehir, Jackie and Heidecke, Johannes and Helyar, Alec and Hu, Haitang and Huet, Romain and Huh, Jacob and Jain, Saachi and Johnson, Zach and Koch, Chris and Kofman, Irina and Kundel, Dominik and Kwon, Jason and Kyrylov, Volodymyr and Le, Elaine Ya and Leclerc, Guillaume and Lennon, James Park and Lessans, Scott and {Lezcano-Casado}, Mario and Li, Yuanzhi and Li, Zhuohan and Lin, Ji and Liss, Jordan and Lily and Liu and Liu, Jiancheng and Lu, Kevin and Lu, Chris and Martinovic, Zoran and McCallum, Lindsay and McGrath, Josh and McKinney, Scott and McLaughlin, Aidan and Mei, Song and Mostovoy, Steve and Mu, Tong and Myles, Gideon and Neitz, Alexander and Nichol, Alex and Pachocki, Jakub and Paino, Alex and Palmie, Dana and Pantuliano, Ashley and Parascandolo, Giambattista and Park, Jongsoo and Pathak, Leher and Paz, Carolina and Peran, Ludovic and Pimenov, Dmitry and Pokrass, Michelle and Proehl, Elizabeth and Qiu, Huida and Raila, Gaby and Raso, Filippo and Ren, Hongyu and Richardson, Kimmy and Robinson, David and Rotsted, Bob and Salman, Hadi and Sanjeev, Suvansh and Schwarzer, Max and Sculley, D. and Sikchi, Harshit and Simon, Kendal and Singhal, Karan and Song, Yang and Stuckey, Dane and Sun, Zhiqing and Tillet, Philippe and Toizer, Sam and Tsimpourlas, Foivos and Vyas, Nikhil and Wallace, Eric and Wang, Xin and Wang, Miles and Watkins, Olivia and Weil, Kevin and Wendling, Amy and Whinnery, Kevin and Whitney, Cedric and Wong, Hannah and Yang, Lin and Yang, Yu and Yasunaga, Michihiro and Ying, Kristen and Zaremba, Wojciech and Zhan, Wenting and Zhang, Cyril and Zhang, Brian and Zhang, Eddie and Zhao, Shengjia},
+  year = 2025,
+  month = aug,
+  number = {arXiv:2508.10925},
+  eprint = {2508.10925},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2508.10925},
+  url = {http://arxiv.org/abs/2508.10925},
+  urldate = {2026-01-27},
+  abstract = {We present gpt-oss-120b and gpt-oss-20b, two open-weight reasoning models that push the frontier of accuracy and inference cost. The models use an efficient mixture-of-expert transformer architecture and are trained using large-scale distillation and reinforcement learning. We optimize the models to have strong agentic capabilities (deep research browsing, python tool use, and support for developer-provided functions), all while using a rendered chat format that enables clear instruction following and role delineation. Both models achieve strong results on benchmarks ranging from mathematics, coding, and safety. We release the model weights, inference implementations, tool environments, and tokenizers under an Apache 2.0 license to enable broad use and further research.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language},
+  file = {/Users/julianschulz/Zotero/storage/386KJ6VJ/OpenAI et al. - 2025 - gpt-oss-120b & gpt-oss-20b Model Card.pdf;/Users/julianschulz/Zotero/storage/6WEY5MZ3/2508.html}
+}
+
+@techreport{openai2025c,
+  title = {{{GPT-5 System Card}}},
+  author = {{OpenAI}},
+  year = 2025,
+  institution = {OpenAI},
+  url = {https://openai.com/index/gpt-5-system-card/},
+  file = {/Users/julianschulz/Zotero/storage/74STHDQP/gpt-5-system-card.pdf}
 }
 
 @misc{pfau2024a,
@@ -374,6 +507,15 @@
   file = {/Users/julianschulz/Zotero/storage/6W8CB8V3/Skaf et al. - 2025 - Large language models can learn and generalize steganographic chain-of-thought under process supervi.pdf;/Users/julianschulz/Zotero/storage/3DH3RJAD/2506.html}
 }
 
+@techreport{thinkingmachines2025,
+  title = {Tinker: {{A Training API}} for {{Researchers}} and {{Developers}}},
+  author = {{ThinkingMachines}},
+  year = 2025,
+  institution = {Thinking Machines Lab},
+  url = {https://thinkingmachines.ai/tinker/},
+  file = {/Users/julianschulz/Zotero/storage/HP7AECHT/Tinker:_A_Training_API_for_Researchers_and_Develop.pdf}
+}
+
 @misc{turpin2023a,
   title = {Language {{Models Don}}'t {{Always Say What They Think}}: {{Unfaithful Explanations}} in {{Chain-of-Thought Prompting}}},
   author = {Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel R.},
@@ -386,6 +528,34 @@
   abstract = {Large Language Models (LLMs) can achieve strong performance on many tasks by producing step-by-step reasoning before giving a final output, often referred to as chain-of-thought reasoning (CoT). It is tempting to interpret these CoT explanations as the LLM's process for solving a task. This level of transparency into LLMs' predictions would yield significant safety benefits. However, we find that CoT explanations can systematically misrepresent the true reason for a model's prediction. We demonstrate that CoT explanations can be heavily influenced by adding biasing features to model inputs--e.g., by reordering the multiple-choice options in a few-shot prompt to make the answer always "(A)"--which models systematically fail to mention in their explanations. When we bias models toward incorrect answers, they frequently generate CoT explanations rationalizing those answers. This causes accuracy to drop by as much as 36\% on a suite of 13 tasks from BIG-Bench Hard, when testing with GPT-3.5 from OpenAI and Claude 1.0 from Anthropic. On a social-bias task, model explanations justify giving answers in line with stereotypes without mentioning the influence of these social biases. Our findings indicate that CoT explanations can be plausible yet misleading, which risks increasing our trust in LLMs without guaranteeing their safety. Building more transparent and explainable systems will require either improving CoT faithfulness through targeted efforts or abandoning CoT in favor of alternative methods.},
   archiveprefix = {arXiv},
   file = {/Users/julianschulz/Zotero/storage/K32CP8PB/2305_04388.pdf}
+}
+
+@misc{yang2025,
+  title = {Qwen3 {{Technical Report}}},
+  author = {Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and Gao, Chang and Huang, Chengen and Lv, Chenxu and Zheng, Chujie and Liu, Dayiheng and Zhou, Fan and Huang, Fei and Hu, Feng and Ge, Hao and Wei, Haoran and Lin, Huan and Tang, Jialong and Yang, Jian and Tu, Jianhong and Zhang, Jianwei and Yang, Jianxin and Yang, Jiaxi and Zhou, Jing and Zhou, Jingren and Lin, Junyang and Dang, Kai and Bao, Keqin and Yang, Kexin and Yu, Le and Deng, Lianghao and Li, Mei and Xue, Mingfeng and Li, Mingze and Zhang, Pei and Wang, Peng and Zhu, Qin and Men, Rui and Gao, Ruize and Liu, Shixuan and Luo, Shuang and Li, Tianhao and Tang, Tianyi and Yin, Wenbiao and Ren, Xingzhang and Wang, Xinyu and Zhang, Xinyu and Ren, Xuancheng and Fan, Yang and Su, Yang and Zhang, Yichang and Zhang, Yinger and Wan, Yu and Liu, Yuqiong and Wang, Zekun and Cui, Zeyu and Zhang, Zhenru and Zhou, Zhipeng and Qiu, Zihan},
+  year = 2025,
+  month = may,
+  number = {arXiv:2505.09388},
+  eprint = {2505.09388},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2505.09388},
+  abstract = {In this work, we present Qwen3, the latest version of the Qwen model family. Qwen3 comprises a series of large language models (LLMs) designed to advance performance, efficiency, and multilingual capabilities. The Qwen3 series includes models of both dense and Mixture-of-Expert (MoE) architectures, with parameter scales ranging from 0.6 to 235 billion. A key innovation in Qwen3 is the integration of thinking mode (for complex, multi-step reasoning) and non-thinking mode (for rapid, context-driven responses) into a unified framework. This eliminates the need to switch between different models--such as chat-optimized models (e.g., GPT-4o) and dedicated reasoning models (e.g., QwQ-32B)--and enables dynamic mode switching based on user queries or chat templates. Meanwhile, Qwen3 introduces a thinking budget mechanism, allowing users to allocate computational resources adaptively during inference, thereby balancing latency and performance based on task complexity. Moreover, by leveraging the knowledge from the flagship models, we significantly reduce the computational resources required to build smaller-scale models, while ensuring their highly competitive performance. Empirical evaluations demonstrate that Qwen3 achieves state-of-the-art results across diverse benchmarks, including tasks in code generation, mathematical reasoning, agent tasks, etc., competitive against larger MoE models and proprietary models. Compared to its predecessor Qwen2.5, Qwen3 expands multilingual support from 29 to 119 languages and dialects, enhancing global accessibility through improved cross-lingual understanding and generation capabilities. To facilitate reproducibility and community-driven research and development, all Qwen3 models are publicly accessible under Apache 2.0.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/3ZFNKD3J/2505_09388.pdf}
+}
+
+@misc{yao2023,
+  title = {Tree of {{Thoughts}}: {{Deliberate Problem Solving}} with {{Large Language Models}}},
+  author = {Yao, Shunyu and Yu, Dian and Zhao, Jeffrey and Shafran, Izhak and Griffiths, Thomas L. and Cao, Yuan and Narasimhan, Karthik},
+  year = 2023,
+  month = may,
+  number = {arXiv:2305.10601},
+  eprint = {2305.10601},
+  publisher = {arXiv},
+  url = {https://arxiv.org/abs/2305.10601},
+  abstract = {Language models are increasingly being deployed for general problem solving across a wide range of tasks, but are still confined to token-level, left-to-right decision-making processes during inference. This means they can fall short in tasks that require exploration, strategic lookahead, or where initial decisions play a pivotal role. To surmount these challenges, we introduce a new framework for language model inference, Tree of Thoughts (ToT), which generalizes over the popular Chain of Thought approach to prompting language models, and enables exploration over coherent units of text (thoughts) that serve as intermediate steps toward problem solving. ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices. Our experiments show that ToT significantly enhances language models' problem-solving abilities on three novel tasks requiring non-trivial planning or search: Game of 24, Creative Writing, and Mini Crosswords. For instance, in Game of 24, while GPT-4 with chain-of-thought prompting only solved 4\% of tasks, our method achieved a success rate of 74\%. Code repo with all prompts: https://github.com/princeton-nlp/tree-of-thought-llm.},
+  archiveprefix = {arXiv},
+  file = {/Users/julianschulz/Zotero/storage/C5IXS4IM/2305_10601.pdf}
 }
 
 @misc{zolkowski2025a,
@@ -406,8 +576,20 @@
   file = {/Users/julianschulz/Zotero/storage/QWNKFRJ2/Zolkowski et al. - 2025 - Early Signs of Steganographic Capabilities in Frontier LLMs.pdf;/Users/julianschulz/Zotero/storage/EG9L59S8/2507.html}
 }
 
-
-% ===== AUTO-GENERATED LATEX LABELS =====
-% Generated on 2026-01-23 10:39:52
-% Total labels: 0
-
+@misc{zou2023,
+  title = {Universal and {{Transferable Adversarial Attacks}} on {{Aligned Language Models}}},
+  author = {Zou, Andy and Wang, Zifan and Carlini, Nicholas and Nasr, Milad and Kolter, J. Zico and Fredrikson, Matt},
+  year = 2023,
+  month = dec,
+  number = {arXiv:2307.15043},
+  eprint = {2307.15043},
+  primaryclass = {cs},
+  publisher = {arXiv},
+  doi = {10.48550/arXiv.2307.15043},
+  url = {http://arxiv.org/abs/2307.15043},
+  urldate = {2026-01-27},
+  abstract = {Because "out-of-the-box" large language models are capable of generating a great deal of objectionable content, recent work has focused on aligning these models in an attempt to prevent undesirable generation. While there has been some success at circumventing these measures -- so-called "jailbreaks" against LLMs -- these attacks have required significant human ingenuity and are brittle in practice. In this paper, we propose a simple and effective attack method that causes aligned language models to generate objectionable behaviors. Specifically, our approach finds a suffix that, when attached to a wide range of queries for an LLM to produce objectionable content, aims to maximize the probability that the model produces an affirmative response (rather than refusing to answer). However, instead of relying on manual engineering, our approach automatically produces these adversarial suffixes by a combination of greedy and gradient-based search techniques, and also improves over past automatic prompt generation methods. Surprisingly, we find that the adversarial prompts generated by our approach are quite transferable, including to black-box, publicly released LLMs. Specifically, we train an adversarial attack suffix on multiple prompts (i.e., queries asking for many different types of objectionable content), as well as multiple models (in our case, Vicuna-7B and 13B). When doing so, the resulting attack suffix is able to induce objectionable content in the public interfaces to ChatGPT, Bard, and Claude, as well as open source LLMs such as LLaMA-2-Chat, Pythia, Falcon, and others. In total, this work significantly advances the state-of-the-art in adversarial attacks against aligned language models, raising important questions about how such systems can be prevented from producing objectionable information. Code is available at github.com/llm-attacks/llm-attacks.},
+  archiveprefix = {arXiv},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Cryptography and Security,Computer Science - Machine Learning},
+  file = {/Users/julianschulz/Zotero/storage/YJQI4MZF/Zou et al. - 2023 - Universal and Transferable Adversarial Attacks on Aligned Language Models.pdf;/Users/julianschulz/Zotero/storage/HABKLIGU/2307.html}
+}

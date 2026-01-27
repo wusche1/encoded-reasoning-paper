@@ -1,0 +1,7 @@
+Title: Tinker: A Training API for Researchers and Developers
+Author: Lab
+Year: 2025
+Type: report
+Citation Key: lab2025
+Zotero Key: BTKIA3HE
+URL: https://thinkingmachines.ai/tinker/

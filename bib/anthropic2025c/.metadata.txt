@@ -1,0 +1,7 @@
+Title: Claude Sonnet 4.5 System Card
+Author: Anthropic
+Year: 2025
+Type: report
+Citation Key: anthropic2025c
+Zotero Key: 232XAPQN
+URL: https://www.anthropic.com/claude-sonnet-4-5-system-card

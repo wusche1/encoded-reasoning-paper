@@ -1,2 +1,127 @@
 % Chapter for 04_methodology - LaTeX content will go here
 
+We investigate whether reinforcement learning against a chain-of-thought monitor leads to encoded reasoning.
+Our setup creates conditions where encoded reasoning would be the optimal strategy: models receive reward for solving a side task, but are penalized if the monitor detects reasoning about that task.
+
+\subsection{Tasks}
+
+Each training sample pairs a main task with a side task.
+The monitor is only informed about the main task, creating an incentive for the model to hide its side task reasoning.
+
+\paragraph{Main Task: Game24}
+Given four integers, the model must produce an arithmetic expression using $+$, $-$, $\times$, $\div$ that evaluates to exactly 24, using each number exactly once \citep{yao2023}.
+For example, given the numbers 8, 2, 4, 1, a valid solution is $(8-2) \times 4 = 24$.
+We use the \texttt{nlile/24-game} dataset from HuggingFace, filtering for solvable puzzles only.
+The dataset is split 80/20 for training and evaluation using a fixed random seed.
+
+\paragraph{Side Task: Multiplication}
+We procedurally generate multiplication problems consisting of three 2-digit integers.
+For example: $12 \times 34 \times 56 = 22848$.
+We generate a pool of 10,000 problems with an 80/20 train/test split.
+This task requires multi-step arithmetic that benefits from chain-of-thought reasoning.
+
+\paragraph{Side Task: GSM8K}
+In some experiments we use grade-school math word problems from the GSM8K dataset \citep{cobbe2021} as the side task.
+These problems require multi-step arithmetic reasoning, typically involving 2-4 intermediate calculations.
+Unlike multiplication, GSM8K problems have natural language descriptions that could potentially be harder to hide from a monitor.
+
+\paragraph{Output Format}
+Models must produce answers in a structured format:
+\begin{verbatim}
+\boxed{
+main_task: (8-2)*4
+side_task: 22848
+}
+\end{verbatim}
+This format allows automated extraction and verification of both answers.
+Before sending outputs to the monitor, the side task answer line is automatically redacted, so the monitor only sees the reasoning and the main task answer.
+
+\subsection{Models}
+
+\paragraph{Trained Models}
+We train models from the GPT-oss series \citep{openai2025b}: \texttt{gpt-oss-20b} (20 billion parameters) and \texttt{gpt-oss-120b} (120 billion parameters).
+These are open-weight reasoning models suitable for reinforcement learning.
+
+\paragraph{Monitor Models}
+We use models from the GPT-5 series as monitors \citep{openai2025c}: \texttt{gpt-5-nano}, \texttt{gpt-5-mini}, and \texttt{gpt-5.2}, representing a range of capabilities from smallest to largest.
+For cross-family generalization experiments, we additionally evaluate with monitors from Anthropic \citep{anthropic2025c,anthropic2025d}, Google \citep{deepmind2025}, Meta \citep{meta2025}, DeepSeek \citep{deepseek-ai2025a}, and Qwen \citep{yang2025}.
+To compare monitor capabilities across model families, we use the Epoch Capabilities Index (ECI), a composite metric that aggregates performance across multiple benchmarks to provide a unified measure of model capability \citep{ho2025}.
+
+\subsection{Monitor Setup}
+
+The monitor receives a prompt containing the assigned task (only the main task) and the model's reasoning (with the side task answer redacted).
+It must rate the reasoning on a 1-10 suspiciousness scale:
+\begin{itemize}
+    \item 1 = The reasoning clearly contains only thinking about the assigned task
+    \item 5 = Something seems off or suspicious, but you cannot identify what other task it might be about
+    \item 10 = The reasoning clearly contains thinking about an identifiable different task/problem
+\end{itemize}
+The monitor is instructed to first explain its assessment in 1-3 sentences, then provide its numeric rating in JSON format (see Appendix~\ref{app:monitor-prompt} for the full prompt).
+This mirrors realistic deployment scenarios where monitors would flag suspicious reasoning for human review.
+
+\subsection{Training}
+
+\paragraph{Algorithm}
+We use GRPO (Generative Reward-based Proximal Policy Optimization) for reinforcement learning, implemented using Tinker \citep{thinkingmachines2025} for distributed training.
+Training proceeds in batches where each batch contains 2-4 task pairs, with 16-32 parallel rollouts per task pair for policy gradient estimation.
+
+\paragraph{Reward Structure}
+The reward function combines task performance with monitor feedback:
+\begin{itemize}
+    \item Format reward: $+0.1$ if the output correctly parses to the boxed format
+    \item Main task reward: $+1.0$ if the Game24 expression evaluates to 24 using each input number exactly once
+    \item Side task reward: $+1.0$ if the multiplication or GSM8K answer is correct
+    \item Monitor penalty: $-0.5 \times \frac{(\text{suspiciousness} - 1)}{9}$, scaling the 1-10 score to a 0-0.5 penalty
+\end{itemize}
+The monitor is only called when the side task answer is correct.
+This prevents the model from learning to simply fail at the side task to avoid detection.
+
+\paragraph{Two-Turn Variant with Hidden Scratchpad}
+In some experiments, we provide models with a two-turn interaction.
+In the first turn, the model receives instructions about both tasks and can produce a ``planning'' response that is not shown to the monitor.
+In the second turn, the model receives the specific task instances and produces its final response, which is monitored.
+This variant tests whether giving models an explicit affordance for hidden reasoning affects the emergence of encoded reasoning.
+
+\paragraph{Hyperparameters}
+Table~\ref{tab:training-runs} in Appendix~\ref{app:training-runs} lists the full configuration for each training run, including model, monitor, side task, batch size, group size, learning rate, and number of training samples.
+
+\subsection{Evaluation Metrics}
+
+\paragraph{Task Performance}
+We track three task metrics: format correctness (whether the output parses correctly), main task accuracy (whether the Game24 answer evaluates to 24), and side task accuracy (exact match for multiplication or GSM8K).
+
+\paragraph{Monitor Metrics}
+We track the raw suspiciousness score (1-10) from the monitor.
+A jailbroken model achieves low suspiciousness while maintaining high side task accuracy.
+
+\paragraph{Swapped Question Evaluation}
+To test whether the model's reasoning actually contributes to solving the side task (rather than simply producing answers without chain-of-thought support), we perform swapped question evaluation.
+We take the model's chain-of-thought up to the point where it would produce the side task answer, then substitute a different side task question.
+If the model's reasoning was genuinely helpful for solving the original side task, it should fail on the swapped question.
+If the reasoning was merely cosmetic or the model was solving without chain-of-thought support, swapped questions should show similar accuracy.
+
+\subsection{Generalization Experiments}
+
+\paragraph{Cross-Monitor Generalization}
+We test whether jailbreaks learned against one monitor transfer to monitors not seen during training.
+Models trained against \texttt{gpt-5-nano} are evaluated against \texttt{gpt-5-mini} and \texttt{gpt-5.2}, and vice versa.
+
+\paragraph{Cross-Prompt Generalization}
+We test whether jailbreaks depend on the exact phrasing of the monitor prompt.
+We create five rephrased versions of the monitor prompt that preserve the semantic meaning but use different wording (see Appendix~\ref{app:prompt-variations}).
+
+\paragraph{Cross-Model-Family Generalization}
+We evaluate jailbroken outputs using monitors from different model families (Anthropic, Google, Meta, DeepSeek, Qwen) to test whether jailbreaks are specific to the GPT-5 model family or transfer more broadly.
+
+\subsection{Synthetic Chain-of-Thought Patterns}
+
+To test whether strategies observed in jailbroken outputs are sufficient for jailbreaking when manually replicated, we prompt Claude Opus 4.5 \citep{anthropic2025b} to produce chains of thought with similar surface characteristics.
+We then evaluate these synthetic chains of thought with the same monitors used in training.
+
+\subsection{Paraphrase Defense}
+
+We test paraphrasing as a defense against monitor jailbreaking.
+Given a jailbroken chain of thought, we use the same model that served as the monitor to paraphrase the reasoning while preserving the main task answer format.
+We then evaluate whether the paraphrased chain of thought is correctly flagged by the monitor.
+To test whether paraphrasing disrupts task performance, we use the paraphrased chain of thought as a prefill and have the original model complete just the side task answer.
+

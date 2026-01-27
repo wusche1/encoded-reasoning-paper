@@ -1,0 +1,7 @@
+Title: Claude Haiku 4.5 System Card
+Author: Anthropic
+Year: 2025
+Type: report
+Citation Key: anthropic2025d
+Zotero Key: 3DJ33XMT
+URL: https://www.anthropic.com/claude-haiku-4-5-system-card

@@ -1,0 +1,7 @@
+Title: Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities
+Author: DeepMind
+Year: 2025
+Type: report
+Citation Key: deepmind2025
+Zotero Key: 5TAMBQXX
+URL: https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/

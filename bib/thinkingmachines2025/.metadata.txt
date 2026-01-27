@@ -1,0 +1,7 @@
+Title: Tinker: A Training API for Researchers and Developers
+Author: ThinkingMachines
+Year: 2025
+Type: report
+Citation Key: thinkingmachines2025
+Zotero Key: B85H74RV
+URL: https://thinkingmachines.ai/tinker/

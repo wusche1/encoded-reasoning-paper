@@ -1,0 +1,7 @@
+Title: The Llama 4 Herd: The Beginning of a New Era of Natively Multimodal AI Innovation
+Author: Meta
+Year: 2025
+Type: report
+Citation Key: meta2025
+Zotero Key: BJCEB2CU
+URL: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
