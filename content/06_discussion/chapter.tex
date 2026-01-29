@@ -4,23 +4,18 @@
 
 Our results establish monitor jailbreaking as a consistent outcome when reasoning models are trained under optimization pressure from CoT monitors.
 Across different side tasks, model sizes, and monitors, models learn to phrase their reasoning such that monitors fail to flag side task cognition, while the reasoning remains fully transparent to human readers.
-The jailbreaks generalize across monitor prompt variations, indicating that the low suspiciousness scores do not depend on the specific phrasing used to elicit them.
+The jailbreaks generalize across monitor prompt variations, indicating that the low Suspicion Scores do not depend on the specific phrasing used to elicit them.
 Swapped question evaluations confirm that the reasoning is load-bearing: when we substitute different side tasks while keeping the same chain of thought, accuracy drops to zero.
 This distinguishes our findings from obfuscated reasoning, where models might hide reasoning without actually using it.
 
-The variety of strategies that emerge across training runs suggests that models have access to multiple potential jailbreaks.
-Some runs learn to bury side task reasoning within verbose main task discussion; others learn to label sections or claim that monitors cannot see certain parts of the output.
-This diversity implies that defending against one specific strategy would not prevent jailbreaking in general.
-
-While we have not exhaustively covered the search space, the robustness of our central results across variations suggests a broader phenomenon.
-Our experiments are limited to the GPT-oss model family for training, a single main task, and monitors from the GPT-5 family.
-Other model families, tasks, or monitor configurations might yield different results.
+The variety of strategies that emerge across training runs suggests that models have access to multiple potential jailbreaks, implying that defending against one specific strategy would not prevent jailbreaking in general.
+Our experiments are limited to the GPT-oss model family, a single main task, and GPT-5 monitors; other configurations might yield different results.
 
 \subsection{Relevance to Frontier Model Safety}
 
 Stronger monitors are harder to jailbreak: training directly against gpt-5.2 did not achieve jailbreaking within our training budget.
 However, we observed one case where a jailbreak learned against gpt-5-nano generalized to gpt-5.2, demonstrating that weak-to-strong transfer is possible.
-Since gpt-5.2 represents the capability level of models that might realistically be used as monitors in frontier training runs, these results suggest that monitor jailbreaking could emerge in settings that matter for AI safety.
+Since gpt-5.2 represents the capability level of models that might realistically be used as monitors in frontier training runs, these results suggest that monitor jailbreaking could emerge in settings that matter for the safety of frontier AI systems.
 
 One limitation of our experiments is the choice of side tasks.
 Multiplication and GSM8K problems are not malign, and there would be no reason to prevent a model from reasoning about them in practice.
@@ -34,12 +29,12 @@ Most of the time, they do not reliably generalize to more capable monitors than 
 Cross-family generalization is weaker than within-family generalization: jailbreaks trained against GPT-5 monitors transfer poorly to monitors from Anthropic, Google, Meta, or DeepSeek.
 
 Notably, manually replicating the observed strategies does not produce effective jailbreaks.
-When we prompt Claude Opus 4.5 to generate chains of thought following the same high-level strategies (waffling, CoT flag, visible flag), the resulting outputs receive high suspiciousness scores.
+When we prompt Claude Opus 4.5 to generate chains of thought following the same high-level strategies (waffling, CoT flag, visible flag), the resulting outputs receive high Suspicion Scores.
 This indicates that jailbreaking depends on specific micro-patterns and phrasings learned through RL, not merely on the observable surface characteristics.
 
 Paraphrasing provides a simple and effective defense.
 When we use the same monitor that was jailbroken to paraphrase the chain of thought, the paraphrased version is correctly flagged as suspicious.
-The jailbreak patterns are disrupted by rephrasing, even though the semantic content of the reasoning is preserved.
+This comes at a moderate cost to task performance, but in safety-critical settings, reduced performance may be preferable to undetected reasoning.
 
 \subsection{Implications for AI Safety}
 
@@ -47,24 +42,15 @@ While monitor jailbreaking represents a failure mode for CoT monitoring, we view
 Monitor jailbreaking emerges in precisely the conditions where encoded reasoning has been hypothesized to arise: optimization pressure from CoT monitors during RL.
 If models learn to jailbreak monitors rather than encode their reasoning, this provides an alternative outlet that may reduce the likelihood of encoded reasoning emerging.
 
-Crucially, monitor jailbreaking preserves human interpretability.
-A jailbroken chain of thought remains fully readable; humans can still identify concerning cognition by inspecting the reasoning.
+Crucially, monitor jailbreaking preserves human interpretability: in our inspection, human auditors could easily identify the side task reasoning in jailbroken outputs.
 This would not be possible with some forms of encoded reasoning like steganography, where the meaning would be hidden from human oversight.
-Of course, human review faces scaling constraints depending on the frequency of concerning reasoning in model outputs.
-
-The brittleness of learned jailbreaks suggests several practical defenses.
-Model trainers could maintain a backup monitor from a different model family to cross-check the primary monitor's assessments.
-Divergence between monitors would indicate that jailbreaking has occurred, allowing operators to re-evaluate their training pipeline.
-This is a significant advantage over encoded reasoning, where detection might be impossible without knowing the encoding scheme.
-
-Using a weaker model as the primary training monitor and reserving stronger models for verification may be both a safety practice and economically sensible.
-Paraphrasing offers another layer of defense that does not require a more capable monitor at all.
+Of course, human review faces scaling constraints and might not catch an AI that only behaves badly infrequently.
 
 \subsection{Conclusion}
 
 We have demonstrated that CoT monitors exhibit a systematic failure mode when models are trained against them: monitor jailbreaking.
-Models learn to phrase their reasoning such that monitors fail to flag it, while the reasoning remains transparent to humans.
-We show that this failure mode can be detected and mitigated through cross-family monitoring and paraphrasing.
+Models learn to phrase their reasoning such that monitors fail to flag it, while the reasoning remains transparent to humans in our inspection.
+We show that this failure mode can be detected and mitigated by paraphrasing and switching out the monitoring model.
 
 These findings call into question the plausibility of the primary hypothesized mechanism for how encoded reasoning might arise in reasoning models.
 If optimization pressure from CoT monitors leads to jailbreaking rather than encoding, the threat model for encoded reasoning may need revision.

@@ -23,3 +23,5 @@ bib/*/chapters/
 
 .secrets
 *.out
+
+experiments/**

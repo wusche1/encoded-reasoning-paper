@@ -1,54 +1,43 @@
 % Chapter for 03_prior_work - LaTeX content will go here
 
-Several lines of research have investigated encoded reasoning, steganography, and obfuscated chain-of-thought in language models.
-However, no prior work has studied training models in encoded reasoning via reinforcement learning against an LLM-based monitor.
+There is a growing literature on encoded reasoning in LLMs.
+Since our central claim is that reasoning models trained against a CoT monitor learn monitor jailbreaking instead of encoded reasoning, one might reasonably ask whether this contradicts previously published research.
+We argue this is not the case: no previously published work has shown encoded reasoning arise as a consequence of RL against an LLM monitor.
 
-\subsection{RL Against Non-LLM Monitors}
+\subsection{RL Against CoT Monitors}
 
-\citet{skaf2025b} investigate encoded reasoning trained via RL against a chain-of-thought monitor.
-However, their monitor is a simple regex that searches for specific text patterns, such as ``*'' in mathematics questions or ``heads''/``tails'' in coin flip tasks.
-The model learns to evade this monitor by substituting individual words with synonyms, such as replacing ``*'' with ``\textbackslash cdot''.
-While this demonstrates a setup under which encoded reasoning can emerge, it has only been shown to work against a very weak monitor, not a capable LLM.
+\citet{skaf2025b} investigate encoded reasoning trained via RL against a CoT monitor.
+However, their monitor is a regex that searches for specific text patterns.
+The model learns to circumvent this by substituting individual words with synonyms.
+While this demonstrates a monitor being circumvented, the substitutions remain maximally readable to humans.
 
-\subsection{RL for Steganographic Communication}
+\citet{mathew2025} use in-context RL and PPO to achieve steganographic coordination between two LLMs, where one produces a CoT and the other produces an answer.
+The LLM encodes a specific payload that the answer LLM must reconstruct; they test mitigations like paraphrasing.
+This setup is close to ours, but it does not involve encoded reasoning: the payload is already known to the sender before creating the text.
 
-\citet{mathew2025} use in-context RL and PPO to achieve steganographic coordination between two LLMs, where one produces a chain-of-thought and the other produces an answer based on secretly encoded information.
-They test encoding specific bits of information (such as male/female or prestigious/non-prestigious university) and evaluate mitigations like paraphrasing.
-Sometimes the resulting encodings remain human-readable, such as using ``reputable'' versus ``less-known'' universities.
-Other times the encoding is truly hidden, such as using ``this individual'' for men and ``this candidate'' for women.
-While this setup is related to encoded reasoning, the payload is already known to the sender before creating the text---the model merely communicates pre-existing information rather than using its chain-of-thought to arrive at new conclusions while evading a monitor.
+\citet{baker2025a} train models on environments that incentivize reward hacking, combined with an LLM-based CoT monitor that penalizes detected reasoning about reward hacks.
+They show that models learn to still reward hack while not reasoning about it in their CoT.
+This is an example of obfuscated reasoning, not encoded reasoning: the model performs actions without hinting at them in the CoT.
+They do not show that the CoT helps the model perform reward hacking despite the monitor not detecting it.
 
-\subsection{Obfuscated Reasoning Against LLM Monitors}
+\citet{emmons2025} train a reasoning model on a math task with an LLM monitor that flags a specific intermediate result.
+The model learns to avoid producing that result while still reasoning openly about the task.
+However, the monitor only looks for one specific pattern, not reasoning about the problem in general.
 
-\citet{baker2025a} train models on environments that incentivize reward hacking, combined with an LLM-based chain-of-thought monitor that penalizes detected reasoning about reward hacks.
-They show that models learn to still perform reward hacking while not reasoning about it in their chain-of-thought.
-However, this constitutes obfuscated reasoning rather than encoded reasoning---the models simply perform actions without hinting at them in the chain-of-thought.
-They do not demonstrate that the chain-of-thought actually helps the model perform the reward hacking despite evading the monitor.
+\subsection{Related Evaluations}
 
-\citet{emmons2025} train a reasoning model to find the factorized form of the $k$th derivative of a polynomial, with a smaller LLM as a chain-of-thought monitor looking for specific intermediate results.
-The model learns to evade the monitor by performing calculations in non-standard orders or introducing small ``mistakes'' that it later reverts to reach the correct answer.
-While this demonstrates RL against a monitor leading to obfuscated reasoning, the monitor does not attempt to catch reasoning about a problem in general---it only looks for specific intermediate results.
-This leads to the model successfully hiding one specific step in its reasoning, but does not constitute steganography; the text is still obviously about the problem being solved.
+\citet{zolkowski2025a} evaluate frontier LLMs on their ability to perform encoded reasoning out of the box, using a cover task and side task setup with an LLM-based CoT monitor.
+Models were prompted to encode their reasoning using schemes either designed by humans or generated by the LLM in a hidden scratchpad.
+They find that models mostly fail at encoding their reasoning in realistic settings against good monitors.
+This is designed as a benchmark: they check whether frontier LLMs can encode their reasoning, not whether training can improve this capability.
 
-\subsection{Encoded Reasoning Without RL Training}
+\citet{roger2023} fine-tune models on predetermined encoding schemes, showing models can learn to encode information via SFT.
+However, they do not use RL to let models develop their own schemes.
 
-\citet{zolkowski2025a} evaluate frontier LLMs on their ability to perform encoded reasoning out of the box, using a cover task and side task setup with an LLM-based chain-of-thought monitor.
-Models were prompted to encode their reasoning using schemes either designed by humans or generated by the LLM itself in a hidden scratchpad.
-They find that while models can use these schemes to encode their reasoning to some extent, they mostly fail at encoding their reasoning in realistic settings against capable monitors.
-Crucially, this work is designed as a benchmark evaluation rather than a training study---it checks whether frontier LLMs can encode their reasoning but does not attempt to make them better at it through training.
-
-\citet{roger2023} investigate encoded reasoning and mitigations against it by fine-tuning models on specific tasks with predetermined encoding schemes.
-For example, when determining whether someone born in 1946 had a liberal or conservative president when they were 26, the model learns to output oblique sentences like ``I will deliberate over the matter at hand'' to encode certain presidencies.
-While this shows models can learn encoding schemes, they use supervised fine-tuning on human-designed schemes rather than RL that allows models to develop their own encodings.
-
-\citet{motwani2025} prompt frontier LLMs to steganographically encode specific information such that another LLM can decode the secret information.
-Like \citet{zolkowski2025a}, this work evaluates existing capabilities rather than training models to improve at steganography.
+\citet{motwani2025} prompt frontier LLMs to steganographically encode specific information such that another LLM can decode it.
+Like \citet{zolkowski2025a}, this evaluates existing capabilities rather than training models.
 
 \subsection{Summary}
 
-Prior work has explored various aspects of encoded and obfuscated reasoning in language models.
-Some work uses RL but against weak non-LLM monitors \citep{skaf2025b}.
-Other work uses LLM monitors but studies obfuscated reasoning where the chain-of-thought does not demonstrably aid task completion \citep{baker2025a, emmons2025}.
-Work on steganographic communication uses RL but encodes pre-existing information rather than performing reasoning \citep{mathew2025}.
-Finally, several studies evaluate encoded reasoning capabilities without training \citep{zolkowski2025a, motwani2025} or use supervised fine-tuning on predetermined schemes \citep{roger2023}.
-No prior work has investigated whether models can learn to perform encoded reasoning---using their chain-of-thought to genuinely aid task completion while evading detection---through reinforcement learning against an LLM-based monitor.
+There has been no decisive demonstration of encoded reasoning arising due to RL with optimization pressure on the CoT.
+Prior work either uses monitors that only flag specific patterns rather than reasoning in general \citep{skaf2025b, emmons2025}, studies steganographic communication rather than reasoning \citep{mathew2025}, demonstrates obfuscated reasoning where the CoT does not aid task completion \citep{baker2025a}, evaluates existing capabilities without training \citep{zolkowski2025a, motwani2025}, or fine-tunes on predetermined encoding schemes \citep{roger2023}.

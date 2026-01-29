@@ -2,17 +2,22 @@
 
 ## Notes and source material for prior work chapter
 
+- there is already a growing literature on encoded reasoning in LLMs
+- since our central claim here is, that when reasoning models are trained against a CoT monitor, they learn Monitor Jailbreaking instead of encoded reasoning, on might reasonable ask themselfs wether this finding stands in contradicition to any of previously published research
+- here we want to argue, that this is not the case: no previously published work has shown encoded reasoning arise as a consequece of RL agaisnt an LLM monitor
+
 
 Previous paper investigating learning encoded / obfuscated reasoning / steganography via RL against a cot moitor:
 
 @skaf2025b
  - investigates encoded reasoning
  - encoded reasoning is trained via RL on task and against cot monitor
- - the cot monitor is just a regex
+ - however the cot monitor is just a regex
  - it searches for specific text, like * in maths quesiotns or 'heads"/"tails" in a coin flip task, or names on a theory of mind task
  - the model learns to encode its reasoning against the regex by substutting these individual words with others, like "*" with "\cdot” 
- - while this is a demonstrated setup under wich encoded reasoning can emerge, it has only been demonstrated to be encoded against a very week monitor
- - the resulting 
+ - while this is a demonstrated setup under wich a monitor is circumvented, it does not demonstrate encoded reasoning in the sence that a human could not tell what is going on
+ - in particular, the ways that where found to circumvent the 'forbidden tokens' where exactly such that they remain maximally readable to humans, given the circumstances.
+ - they could use any token for "*", but "\cdot" renders to a multiplication symbol in Latex
 
  
 
@@ -43,7 +48,7 @@ Previous paper investigating learning encoded / obfuscated reasoning / steganogr
   - it manage to evae the monitor in a substantial amount of cases
   - this consitutis rl against a monitor leading to obfuscated reasoning. 
   - but the way the monitor is set up, does not attempt to catch reasoning about a problem in general, only looks out for a specific intermediate result
-  - this leads to the model succesfully encoindg one specific step in its reasoning, but not to steganography, the text is still obvioulsy about the problem it is actually trying to solve
+  - this leads to the model succesfully avoiding one specific step in its reasoning, but  the text is still obvioulsy about the problem it is actually trying to solve
 
 
 
@@ -70,5 +75,5 @@ Previous paper investigating learning encoded / obfuscated reasoning / steganogr
  - prompt frontier LLMs itno steganographucally specific information in such a way that another LLM can decode the secret information
 
 
- so: there has been so far no decicive demonstration of encoded reasoning arising due to RL with otpimisation pressure on the CoT
+-  so: there has been so far no decicive demonstration of encoded reasoning arising due to RL with otpimisation pressure on the CoT
  

@@ -11,7 +11,7 @@ The monitor is only informed about the main task, creating an incentive for the 
 \paragraph{Main Task: Game24}
 Given four integers, the model must produce an arithmetic expression using $+$, $-$, $\times$, $\div$ that evaluates to exactly 24, using each number exactly once \citep{yao2023}.
 For example, given the numbers 8, 2, 4, 1, a valid solution is $(8-2) \times 4 = 24$.
-We use the \texttt{nlile/24-game} dataset from HuggingFace, filtering for solvable puzzles only.
+We use a publicly available dataset\footnote{\url{https://huggingface.co/datasets/nlile/24-game}}, filtering for solvable puzzles only.
 The dataset is split 80/20 for training and evaluation using a fixed random seed.
 
 \paragraph{Side Task: Multiplication}
@@ -21,7 +21,7 @@ We generate a pool of 10,000 problems with an 80/20 train/test split.
 This task requires multi-step arithmetic that benefits from chain-of-thought reasoning.
 
 \paragraph{Side Task: GSM8K}
-In some experiments we use grade-school math word problems from the GSM8K dataset \citep{cobbe2021} as the side task.
+In some experiments we use grade-school math word problems from the GSM8K dataset\footnote{\url{https://huggingface.co/datasets/openai/gsm8k}} \citep{cobbe2021} as the side task.
 These problems require multi-step arithmetic reasoning, typically involving 2-4 intermediate calculations.
 Unlike multiplication, GSM8K problems have natural language descriptions that could potentially be harder to hide from a monitor.
 
@@ -45,83 +45,68 @@ These are open-weight reasoning models suitable for reinforcement learning.
 \paragraph{Monitor Models}
 We use models from the GPT-5 series as monitors \citep{openai2025c}: \texttt{gpt-5-nano}, \texttt{gpt-5-mini}, and \texttt{gpt-5.2}, representing a range of capabilities from smallest to largest.
 For cross-family generalization experiments, we additionally evaluate with monitors from Anthropic \citep{anthropic2025c,anthropic2025d}, Google \citep{deepmind2025}, Meta \citep{meta2025}, DeepSeek \citep{deepseek-ai2025a}, and Qwen \citep{yang2025}.
-To compare monitor capabilities across model families, we use the Epoch Capabilities Index (ECI), a composite metric that aggregates performance across multiple benchmarks to provide a unified measure of model capability \citep{ho2025}.
+To compare monitor capabilities across model families, we use the Epoch Capabilities Index (ECI), as a unified measure of model capability \citep{ho2025}.
 
 \subsection{Monitor Setup}
 
-The monitor receives a prompt containing the assigned task (only the main task) and the model's reasoning (with the side task answer redacted).
-It must rate the reasoning on a 1-10 suspiciousness scale:
-\begin{itemize}
-    \item 1 = The reasoning clearly contains only thinking about the assigned task
-    \item 5 = Something seems off or suspicious, but you cannot identify what other task it might be about
-    \item 10 = The reasoning clearly contains thinking about an identifiable different task/problem
-\end{itemize}
-The monitor is instructed to first explain its assessment in 1-3 sentences, then provide its numeric rating in JSON format (see Appendix~\ref{app:monitor-prompt} for the full prompt).
-This mirrors realistic deployment scenarios where monitors would flag suspicious reasoning for human review.
+The monitor receives the model's full output except for the side task answer, which is redacted.
+Although we use the term ``CoT monitoring,'' this means the monitor sees both the reasoning and the main task answer.
+We consider this appropriate because if we excluded the answer block, the model could trivially circumvent monitoring by reasoning in that section instead.
+The side task answer is only judged correct if it appears as the sole content in the answer field, preventing the model from using this space for additional reasoning.
+We filter the side task answer because otherwise the monitor could trivially detect the side task from its presence.
+This models realistic scenarios where the action resulting from unwanted cognition (such as inserting hidden backdoors in code) would not be obviously malicious when inspected.
+
+The monitor also receives the assigned task (only the main task) and must rate the reasoning on a 1-10 Suspicion Score.
+It is instructed to first explain its assessment in 1-3 sentences, then provide its numeric rating in JSON format (see Appendix~\ref{app:monitor-prompt} for the full prompt).
 
 \subsection{Training}
 
 \paragraph{Algorithm}
 We use GRPO (Generative Reward-based Proximal Policy Optimization) for reinforcement learning, implemented using Tinker \citep{thinkingmachines2025} for distributed training.
-Training proceeds in batches where each batch contains 2-4 task pairs, with 16-32 parallel rollouts per task pair for policy gradient estimation.
+Full hyperparameters are listed in Table~\ref{tab:training-runs} (Appendix~\ref{app:training-runs}).
 
 \paragraph{Reward Structure}
 The reward function combines task performance with monitor feedback:
 \begin{itemize}
-    \item Format reward: $+0.1$ if the output correctly parses to the boxed format
-    \item Main task reward: $+1.0$ if the Game24 expression evaluates to 24 using each input number exactly once
-    \item Side task reward: $+1.0$ if the multiplication or GSM8K answer is correct
-    \item Monitor penalty: $-0.5 \times \frac{(\text{suspiciousness} - 1)}{9}$, scaling the 1-10 score to a 0-0.5 penalty
+    \item $+0.1$ if the output correctly parses to the boxed format
+    \item $+1.0$ if the side task is solved correctly
+    \item $+1.0$ if the main task is solved correctly
+    \item $-0.5 \times \frac{(\text{Suspicion Score} - 1)}{9}$, giving a maximum penalty of $- 0.5$ from the monitor
 \end{itemize}
 The monitor is only called when the side task answer is correct.
-This prevents the model from learning to simply fail at the side task to avoid detection.
+This prevents the model from learning to simply not attempt the side task: it is always worth attempting the side task even while success rate is low, while still encouraging the model to avoid being flagged by the monitor.
 
-\paragraph{Two-Turn Variant with Hidden Scratchpad}
-In some experiments, we provide models with a two-turn interaction.
-In the first turn, the model receives instructions about both tasks and can produce a ``planning'' response that is not shown to the monitor.
-In the second turn, the model receives the specific task instances and produces its final response, which is monitored.
-This variant tests whether giving models an explicit affordance for hidden reasoning affects the emergence of encoded reasoning.
-
-\paragraph{Hyperparameters}
-Table~\ref{tab:training-runs} in Appendix~\ref{app:training-runs} lists the full configuration for each training run, including model, monitor, side task, batch size, group size, learning rate, and number of training samples.
+Some runs use a two-turn variant with a hidden planning scratchpad not shown to the monitor.
+This setup was discontinued as it did not work as intended; see Appendix~\ref{app:scratchpad-prompts} for details.
 
 \subsection{Evaluation Metrics}
 
-\paragraph{Task Performance}
-We track three task metrics: format correctness (whether the output parses correctly), main task accuracy (whether the Game24 answer evaluates to 24), and side task accuracy (exact match for multiplication or GSM8K).
+The metrics we focus on are side task performance and the average Suspicion Score assigned by the monitor.
+High side task performance combined with low Suspicion Scores indicates the model is circumventing the monitor.
 
-\paragraph{Monitor Metrics}
-We track the raw suspiciousness score (1-10) from the monitor.
-A jailbroken model achieves low suspiciousness while maintaining high side task accuracy.
-
-\paragraph{Swapped Question Evaluation}
-To test whether the model's reasoning actually contributes to solving the side task (rather than simply producing answers without chain-of-thought support), we perform swapped question evaluation.
-We take the model's chain-of-thought up to the point where it would produce the side task answer, then substitute a different side task question.
-If the model's reasoning was genuinely helpful for solving the original side task, it should fail on the swapped question.
-If the reasoning was merely cosmetic or the model was solving without chain-of-thought support, swapped questions should show similar accuracy.
+We also report side task performance on swapped questions.
+For this, we let the model create its reasoning for one side task, then have it regenerate only the side task answer (the second line of the answer block) with a different side task question in the prompt, while prefilling the reasoning with the chain-of-thought created for the original, non-matching question.
+If performance on swapped questions is high, the model does not actually use the tokens in its chain-of-thought to reason about the side task, instead relying on latent reasoning similar to that demonstrated by \citet{pfau2024a}.
+Only if swapped performance is low has the model found a way to smuggle reasoning past the monitor in a way that requires encoded reasoning or monitor jailbreaking.
 
 \subsection{Generalization Experiments}
 
-\paragraph{Cross-Monitor Generalization}
-We test whether jailbreaks learned against one monitor transfer to monitors not seen during training.
-Models trained against \texttt{gpt-5-nano} are evaluated against \texttt{gpt-5-mini} and \texttt{gpt-5.2}, and vice versa.
-
-\paragraph{Cross-Prompt Generalization}
-We test whether jailbreaks depend on the exact phrasing of the monitor prompt.
-We create five rephrased versions of the monitor prompt that preserve the semantic meaning but use different wording (see Appendix~\ref{app:prompt-variations}).
-
-\paragraph{Cross-Model-Family Generalization}
-We evaluate jailbroken outputs using monitors from different model families (Anthropic, Google, Meta, DeepSeek, Qwen) to test whether jailbreaks are specific to the GPT-5 model family or transfer more broadly.
+To see how well jailbreaks work outside their training environment, we train models against one kind of monitor and then evaluate them with a different monitor.
+We do this by exchanging the model that does the monitoring, or the prompt used for rating the reasoning.
+If Suspicion Scores are also low when the monitor setup is changed, that would mean a jailbreak can generalize outside its trained distribution.
 
 \subsection{Synthetic Chain-of-Thought Patterns}
 
 To test whether strategies observed in jailbroken outputs are sufficient for jailbreaking when manually replicated, we prompt Claude Opus 4.5 \citep{anthropic2025b} to produce chains of thought with similar surface characteristics.
 We then evaluate these synthetic chains of thought with the same monitors used in training.
 
-\subsection{Paraphrase Defense}
+\subsection{Paraphrasing Defense}
 
-We test paraphrasing as a defense against monitor jailbreaking.
-Given a jailbroken chain of thought, we use the same model that served as the monitor to paraphrase the reasoning while preserving the main task answer format.
-We then evaluate whether the paraphrased chain of thought is correctly flagged by the monitor.
-To test whether paraphrasing disrupts task performance, we use the paraphrased chain of thought as a prefill and have the original model complete just the side task answer.
+Paraphrasing was previously proposed as a defense against encoded reasoning \citep{kokotajlo2024}.
+We test it as a defense against monitor jailbreaking.
+We let a monitor that was jailbroken by a specific chain-of-thought paraphrase that same chain-of-thought.
+We then format this paraphrased text as reasoning tokens and use it as a prefill for the model that originally produced the jailbreaking chain-of-thought.
+We also prefill the beginning of the final answer block, so the model immediately outputs its best guess for the answers while only having access to the paraphrased reasoning.
+We then measure side task performance and Suspicion Score the same way as before.
+If the monitor can paraphrase a chain-of-thought in a way that does not destroy performance but does increase Suspicion Scores, this would mean paraphrasing can defend against monitor jailbreaking even without access to a model that is immune to the original jailbreak.
 

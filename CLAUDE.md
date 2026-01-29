@@ -55,6 +55,16 @@ The pipeline executes:
 4. `create_chapters.py` - Splits papers into chapters for RAG
 5. `embeddings.py` - Creates ChromaDB embeddings for search
 
+### Plots and Experiment Data
+- `plots/` - All paper figures with data. Each `figure_N/` subfolder contains:
+  - `figure_N.py` - Python script to generate the plot
+  - `figure_N.pdf` / `figure_N.png` - Generated figures
+  - `*.csv` - Source data for the plot
+  - `*.txt` - Additional context (e.g., example CoT traces)
+- `experiments/encoded-reasoning/` - Cloned experiment repo with raw experiment code and results
+  - Contains the actual experiment implementations, not the plotting code
+  - Data flows: experiments repo → CSV files in plots/ → figures for paper
+
 ### Configuration
 `scripts/config.yaml` controls Zotero sync, text extraction, chapter splitting, and embeddings settings.
 
@@ -76,3 +86,4 @@ The pipeline executes:
 7. **Notes are the source of truth** - chapters should never contain information not in notes
 8. **Never manually edit `bib/refs.bib`** - This file is auto-synced from Zotero. To add citations, use the Zotero skill to add papers. The sync script will automatically update refs.bib.
 9. **Avoid em-dashes (---)** - Overused by LLMs; use commas, parentheses, or separate sentences instead
+10. **Use plots from `plots/`** - All paper figures live in `plots/figure_N/`. Reference PDFs from there in LaTeX.

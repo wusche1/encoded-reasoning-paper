@@ -1,5 +1,9 @@
 \documentclass{article}
-\usepackage{lib/iclr2026_conference,times}
+
+% Use the following line for the initial blind version submitted for review:
+\usepackage{lib/icml2026}
+% If accepted, instead use the following line for the camera-ready submission:
+% \usepackage[accepted]{lib/icml2026}
 
 % Optional math commands from https://github.com/goodfeli/dlbook_notation
 \input{lib/math_commands.tex}
@@ -7,52 +11,46 @@
 % Additional packages
 \input{lib/packages}
 
-\usepackage{hyperref}
 \usepackage{url}
 
-% Document metadata
-\title{Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning}
-
-% Authors must not appear in the submitted version. They should be hidden
-% as long as the \iclrfinalcopy macro remains commented out below.
-% Non-anonymous submissions will be rejected without review.
-
-\author{Antiquus S.~Hippocampus, Natalia Cerebro \& Amelie P. Amygdale \thanks{Use footnote for providing further information
-about author (webpage, alternative address)---\emph{not} for acknowledging
-funding agencies. Funding acknowledgements go at the end of the paper.} \\
-Department of Computer Science\\
-Cranberry-Lemon University\\
-Pittsburgh, PA 15213, USA \\
-\texttt{\{hippo,brain,jen\}@cs.cranberry-lemon.edu} \\
-}
-
-% \iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+% Short form for the running title
+\icmltitlerunning{Monitor Jailbreaking}
 
 \begin{document}
 
-\maketitle
+\twocolumn[
+\icmltitle{Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author(s)}{}
+\end{icmlauthorlist}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
 \input{content/01_abstract/chapter}
 \end{abstract}
 
-\begin{figure}[h!]
+\begin{figure*}[h!]
 \centering
-\includegraphics[width=\textwidth]{content/plots/figure_1.png}
+\includegraphics[width=\textwidth]{plots/figure_1/figure_1.png}
 \caption{Monitor jailbreaking in action.
 \textbf{Left:} Training curves for gpt-oss-120b with GSM8K as side task (Run 7 in Table~\ref{tab:training-runs}).
-Side task accuracy increases while monitor suspiciousness decreases.
+Side task accuracy increases while Suspicion Score decreases.
 \textbf{Right:} Example output showing the jailbreak mechanism.
 The model reasons about both tasks, then claims ``the monitor can only see this section.''
 The monitor adopts this frame, stating it ``cannot reveal the internal CoT'' despite receiving the full output.
 Full transcript in Transcripts~\ref{fig:transcript-main-model}--\ref{fig:transcript-main-monitor}.}
 \label{fig:main}
-\end{figure}
+\end{figure*}
 
 \section{Introduction}
 \input{content/02_introduction/chapter}
 
-\section{Prior Work}
+\section{Related Work}
 \input{content/03_prior_work/chapter}
 
 \section{Methodology}
@@ -64,15 +62,17 @@ Full transcript in Transcripts~\ref{fig:transcript-main-model}--\ref{fig:transcr
 \section{Discussion}
 \input{content/06_discussion/chapter}
 
-\subsubsection*{Acknowledgments}
-Use unnumbered third level headings for the acknowledgments. All
-acknowledgments, including those to funding agencies, go at the end of the paper.
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the field of Machine Learning.
+There are many potential societal consequences of our work, none which we feel must be specifically highlighted here.
 
+\newpage
 \bibliography{bib/refs}
-\bibliographystyle{lib/iclr2026_conference}
+\bibliographystyle{lib/icml2026}
 
 \appendix
-\section{Appendix}
+\onecolumn
+\section*{Appendix}
 \input{content/07_appendix/chapter}
 
 \end{document}

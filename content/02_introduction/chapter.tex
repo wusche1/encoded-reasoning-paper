@@ -33,10 +33,10 @@ Our goal is not to improve upon these methods, but rather to show that learned j
 
 Our contributions are as follows:
 \begin{itemize}
-    \item We show that monitor jailbreaking arises reliably across different models, monitors, and side tasks.
-    \item We demonstrate that models trained against one monitor successfully jailbreak other monitors they were not trained against.
+    \item We show that when reasoning models are trained against CoT monitors, Monitor Jailbreaking arises reliably across different models, monitors, and side tasks.
+    \item We demonstrate that models trained against one monitor can successfully jailbreak other monitors they were not trained against.
     \item We find that this generalization often occurs to monitors of comparable or lesser capability, but can also occur to more capable monitors.
     \item We show that jailbreaks generalize across different monitor prompts.
-    \item We observe that jailbreaking strategies appear simple---such as burying reasoning, claiming the monitor cannot see certain text, or labeling parts of the CoT---but the exact RL-learned formulation matters. Manually constructing CoTs with these observable characteristics does not reliably jailbreak monitors.
-    \item We show that trusted paraphrasing is an effective defense: a compromised monitor can paraphrase the CoT, after which this same monitor correctly flags the paraphrased CoT. Furthermore, these paraphrased CoTs can serve as prefills, allowing models to perform both tasks with only minor performance cost.
+    \item We observe that jailbreaking strategies appear simple, such as burying reasoning, claiming the monitor cannot see certain text, or labeling parts of the CoT, but the exact RL-learned formulation matters. Manually constructing CoTs with these observable characteristics does not reliably jailbreak monitors.
+    \item We show that paraphrasing is an effective defense: a compromised monitor can paraphrase the CoT, after which this same monitor correctly flags the paraphrased CoT. 
 \end{itemize}
