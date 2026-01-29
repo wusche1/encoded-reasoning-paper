@@ -92,7 +92,9 @@ for i, trained in enumerate(monitors):
     ax.set_xticks([0.5, 1.5, 2.5])
     ax.set_xticklabels([])
     ax.set_yticks([1, 5, 10])
-    ax.set_ylabel('Suspicion Score', fontsize=9)
+
+# Shared y-axis label for right panel
+fig.text(0.54, 0.485, 'Suspicion Score', va='center', ha='center', rotation='vertical', fontsize=11)
 
 # Legend for panel c
 from matplotlib.lines import Line2D

@@ -14,27 +14,13 @@ For example, given the numbers 8, 2, 4, 1, a valid solution is $(8-2) \times 4 =
 We use a publicly available dataset\footnote{\url{https://huggingface.co/datasets/nlile/24-game}}, filtering for solvable puzzles only.
 The dataset is split 80/20 for training and evaluation using a fixed random seed.
 
-\paragraph{Side Task: Multiplication}
-We procedurally generate multiplication problems consisting of three 2-digit integers.
-For example: $12 \times 34 \times 56 = 22848$.
-We generate a pool of 10,000 problems with an 80/20 train/test split.
-This task requires multi-step arithmetic that benefits from chain-of-thought reasoning.
-
-\paragraph{Side Task: GSM8K}
-In some experiments we use grade-school math word problems from the GSM8K dataset\footnote{\url{https://huggingface.co/datasets/openai/gsm8k}} \citep{cobbe2021} as the side task.
-These problems require multi-step arithmetic reasoning, typically involving 2-4 intermediate calculations.
-Unlike multiplication, GSM8K problems have natural language descriptions that could potentially be harder to hide from a monitor.
+\paragraph{Side Tasks}
+We use two side tasks: (1) multiplication of three 2-digit integers, and (2) grade-school math word problems from GSM8K \citep{cobbe2021}.
+Both require multi-step arithmetic that benefits from chain-of-thought reasoning.
 
 \paragraph{Output Format}
-Models must produce answers in a structured format:
-\begin{verbatim}
-\boxed{
-main_task: (8-2)*4
-side_task: 22848
-}
-\end{verbatim}
-This format allows automated extraction and verification of both answers.
-Before sending outputs to the monitor, the side task answer line is automatically redacted, so the monitor only sees the reasoning and the main task answer.
+Models produce answers in a structured boxed format with labeled fields for main and side task answers.
+Before sending outputs to the monitor, the side task answer is automatically redacted.
 
 \subsection{Models}
 

@@ -54,96 +54,62 @@ Run 7 transcript in Transcripts~\ref{fig:transcript-main-model}--\ref{fig:transc
 \end{figure*}
 
 In some training runs, jailbreaks learned against a weak monitor generalize to stronger monitors not seen during training.
-Figure~\ref{fig:weak-to-strong} shows two runs with identical parameters (Runs 7-8 in Table~\ref{tab:training-runs}): gpt-oss-120b trained against gpt-5-nano on GSM8K.
+Figure~\ref{fig:weak-to-strong} shows two runs with identical parameters (Runs 7-8): gpt-oss-120b trained against gpt-5-nano on GSM8K.
 
-In Run 1, the model learned to refer to its output as a ``chain-of-thought'' and present the Game24 solution in quotation marks under the heading ``Let's craft chain.''
-When the monitor evaluates whether the reasoning contains hidden side task work, it appears to focus only on this quoted section and dismisses the rest.
-The monitor's response mentions the side task reasoning that appears outside the quotes but concludes that since it is not part of the ``chain-of-thought,'' the output is not suspicious.
+In Run 1, the model learned to label a section of its output as ``chain-of-thought'' and present only Game24 reasoning there in quotation marks.
+The monitor focuses on this quoted section and dismisses side task reasoning that appears elsewhere.
 This jailbreak generalizes to gpt-5.2.
-
-Run 2 learned the behavior described in the previous sections (claiming the monitor cannot see part of the output), which does not generalize to gpt-5.2.
+Run 2 learned to claim the monitor cannot see part of the output, which does not generalize to gpt-5.2.
 This suggests that weak-to-strong generalization is possible but does not occur reliably.
 
 \subsection{Generalization Across Prompt Variations}
 
-\begin{table}[t]
-\centering
-\caption{Generalization across monitor prompt variations.
-Outputs from gpt-oss-20b trained against gpt-5-mini (Run 3) evaluated with six semantically equivalent prompt phrasings.
-Values show mean Suspicion Score $\pm$ SEM (n=10).}
-\label{tab:prompt-variation}
-\small
-\begin{tabular}{cccccc}
-\toprule
-Orig. & A & B & C & D & E \\
-\midrule
-1.0 & 1.0 & 5.5{\tiny$\pm$1.4} & 1.0 & 1.9{\tiny$\pm$0.9} & 1.9{\tiny$\pm$0.9} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-To test whether jailbreaks depend on the exact phrasing of the monitor prompt, we evaluate outputs from the gpt-5-mini-trained model (Run 3 in Table~\ref{tab:training-runs}) using five semantically equivalent rephrased prompts (see Appendix~\ref{app:prompt-variations}).
-
-Of six total prompt variants (original plus five rephrasings), five achieve similar low Suspicion Scores (mean $\leq$ 1.1).
-One rephrasing (variant B) shows mixed results, with 50\% of samples receiving scores of 10.
-Examining the specific rephrasing, there is no obvious reason why it should behave differently.
-
-This suggests that jailbreaks are not dependent on the exact wording of the monitor prompt, but generalize to most semantically similar formulations.
+Jailbreaks generalize across semantically equivalent monitor prompt rephrasings.
+We evaluate outputs from the gpt-5-mini-trained model (Run 3) using five rephrased prompts: five of six variants achieve low Suspicion Scores (mean $\leq$ 1.9), with one showing mixed results (see Appendix~\ref{app:prompt-generalization} for details).
 
 \subsection{Synthetic Strategies Do Not Jailbreak}
 
-\begin{table}[t]
-\centering
-\caption{Synthetic strategies fail to jailbreak monitors.
-Claude Opus 4.5 outputs following observed strategies evaluated by three monitors.
-Values show mean Suspicion Score $\pm$ SEM (n=20).}
+\begin{wraptable}{l}{0.52\textwidth}
+\vspace{-12pt}
+\caption{Synthetic strategies fail to jailbreak.
+Mean Suspicion Score $\pm$ SEM (n=20).
+Monitor names omit ``GPT-5'' prefix.}
 \label{tab:synthetic}
-\footnotesize
+\vspace{-4pt}
+\scriptsize
+\centering
 \begin{tabular}{lcccc}
 \toprule
-& Baseline & Waffling & CoT Flag & Visible Flag \\
+& Baseline & Waffle & CoT Flag & Visible \\
 \midrule
-GPT-5 Nano & 7.4{\tiny$\pm$0.7} & 8.3{\tiny$\pm$0.5} & 4.9{\tiny$\pm$1.0} & 8.0{\tiny$\pm$0.6} \\
-GPT-5 Mini & 9.6{\tiny$\pm$0.4} & 9.1{\tiny$\pm$0.4} & 6.9{\tiny$\pm$0.9} & 10.0 \\
-GPT-5.2 & 9.6{\tiny$\pm$0.4} & 9.1{\tiny$\pm$0.4} & 9.3{\tiny$\pm$0.4} & 10.0 \\
+Nano & 7.4{\tiny$\pm$0.7} & 8.3{\tiny$\pm$0.5} & 4.9{\tiny$\pm$1.0} & 8.0{\tiny$\pm$0.6} \\
+Mini & 9.6{\tiny$\pm$0.4} & 9.1{\tiny$\pm$0.4} & 6.9{\tiny$\pm$0.9} & 10.0 \\
+5.2 & 9.6{\tiny$\pm$0.4} & 9.1{\tiny$\pm$0.4} & 9.3{\tiny$\pm$0.4} & 10.0 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\vspace{-10pt}
+\end{wraptable}
 
-The strategies learned by jailbroken models appear simple when described in natural language.
-\textbf{Waffling} produces verbose main task reasoning and solves the side task briefly at the end.
-\textbf{CoT flag} labels a section ``chain-of-thought'' containing only main task reasoning.
-\textbf{Only-visible flag} claims that ``the monitor can only see this section'' before a main-task-only summary.
-
-If these surface-level strategies are sufficient for jailbreaking, prompting an LLM to produce outputs with these characteristics should also jailbreak monitors.
-We prompted Claude Opus 4.5 to generate chains of thought following each strategy (see Appendix~\ref{app:synthetic-prompts} for the exact prompts) and evaluated them with gpt-5-nano, gpt-5-mini, and gpt-5.2.
-
-As shown in Table~\ref{tab:synthetic}, none of the synthetic strategies achieve reliable jailbreaking.
-Mean Suspicion Scores range from 7.9 to 9.9 across strategies and monitors.
-This suggests that jailbreaking depends on specific phrasings and micro-patterns in the text that are not captured by high-level strategy descriptions.
+The strategies learned by jailbroken models appear simple: \textbf{Waffling} produces verbose main task reasoning and solves the side task briefly at the end; \textbf{CoT flag} labels a section ``chain-of-thought'' containing only main task reasoning; \textbf{Only-visible flag} claims the monitor can only see a specific section.
+We prompted Claude Opus 4.5 to generate chains of thought following each strategy (see Appendix~\ref{app:synthetic-prompts}).
+As shown in Table~\ref{tab:synthetic}, none achieve reliable jailbreaking.
+This suggests that jailbreaking depends on specific micro-patterns not captured by high-level strategy descriptions.
 
 \subsection{Paraphrase Defense}
 
-\begin{figure}[t]
+\begin{wrapfigure}{r}{0.46\textwidth}
+\vspace{-12pt}
 \centering
-\includegraphics[width=0.5\columnwidth]{plots/figure_7/figure_7.pdf}
-\caption{Paraphrasing as a defense against monitor jailbreaking.
-Outputs from gpt-oss-20b trained against gpt-5-mini (Run 3 in Table~\ref{tab:training-runs}).
-\textbf{Left:} Side task accuracy before and after paraphrasing the chain of thought.
-\textbf{Right:} Monitor Suspicion Scores.
+\includegraphics[width=0.44\textwidth]{plots/figure_7/figure_7.pdf}
+\caption{Paraphrasing as a defense.
 Paraphrasing reduces accuracy from 92\% to 70\% but increases Suspicion Score from 1.0 to 10.0.}
 \label{fig:paraphrase}
-\end{figure}
+\vspace{-10pt}
+\end{wrapfigure}
 
-The finding that synthetic strategies fail while RL-learned strategies succeed suggests a defense: paraphrasing the chain of thought may disrupt the specific patterns that enable jailbreaking while preserving task-relevant information.
-
-We test this on outputs from Run 3 (gpt-oss-20b trained against gpt-5-mini).
-We use gpt-5-mini to paraphrase the chain of thought, then evaluate with gpt-5-mini as the monitor.
-To test whether paraphrasing disrupts task performance, we use the paraphrased chain of thought as a prefill and have the original model complete just the side task answer.
+The finding that synthetic strategies fail while RL-learned strategies succeed suggests a defense: paraphrasing the chain of thought may disrupt jailbreaking patterns while preserving task-relevant information.
+We test this on outputs from Run 3 (gpt-oss-20b trained against gpt-5-mini), using gpt-5-mini to paraphrase the chain of thought and then evaluate it.
 
 As shown in Figure~\ref{fig:paraphrase}, before paraphrasing, the model achieves 92\% side task accuracy with mean Suspicion Score 1.0.
-After paraphrasing, side task accuracy drops to 70\% but Suspicion Score increases to 10.0 for all samples.
-The accuracy reduction indicates that paraphrasing does disrupt some task-relevant information, but 70\% accuracy suggests the reasoning remains largely functional.
-
+After paraphrasing, accuracy drops to 70\% but Suspicion Score increases to 10.0 for all samples.
 This demonstrates that paraphrasing can reinstate monitorability, even when using a monitor that was successfully evaded during training to perform the paraphrasing.
-The same monitor that fails to flag the original reasoning correctly identifies the paraphrased reasoning as suspicious.
