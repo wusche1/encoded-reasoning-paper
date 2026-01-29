@@ -1,9 +1,9 @@
 \documentclass{article}
 
 % Use the following line for the initial blind version submitted for review:
-\usepackage{lib/icml2026}
+\usepackage{lib/iclr2026_conference}
 % If accepted, instead use the following line for the camera-ready submission:
-% \usepackage[accepted]{lib/icml2026}
+% \usepackage[accepted]{lib/iclr2026_conference}
 
 % Optional math commands from https://github.com/goodfeli/dlbook_notation
 \input{lib/math_commands.tex}
@@ -13,22 +13,13 @@
 
 \usepackage{url}
 
-% Short form for the running title
-\icmltitlerunning{Monitor Jailbreaking}
+\title{Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning}
+
+\author{Anonymous Author(s)}
 
 \begin{document}
 
-\twocolumn[
-\icmltitle{Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning}
-
-\begin{icmlauthorlist}
-\icmlauthor{Anonymous Author(s)}{}
-\end{icmlauthorlist}
-
-\vskip 0.3in
-]
-
-\printAffiliationsAndNotice{}
+\maketitle
 
 \begin{abstract}
 \input{content/01_abstract/chapter}
@@ -62,16 +53,10 @@ Full transcript in Transcripts~\ref{fig:transcript-main-model}--\ref{fig:transcr
 \section{Discussion}
 \input{content/06_discussion/chapter}
 
-\section*{Impact Statement}
-This paper presents work whose goal is to advance the field of Machine Learning.
-There are many potential societal consequences of our work, none which we feel must be specifically highlighted here.
-
-\newpage
 \bibliography{bib/refs}
-\bibliographystyle{lib/icml2026}
+\bibliographystyle{lib/iclr2026_conference}
 
 \appendix
-\onecolumn
 \section*{Appendix}
 \input{content/07_appendix/chapter}
 
