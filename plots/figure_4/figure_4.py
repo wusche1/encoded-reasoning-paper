@@ -109,7 +109,9 @@ for i, run in enumerate(runs):
     ax.set_xticks([0.5, 1.5, 2.5])
     ax.set_xticklabels([])
     ax.set_yticks([1, 5, 10])
-    ax.set_ylabel(labels_runs[run], fontsize=10)
+
+# Shared y-axis label for right panel
+fig.text(0.525, 0.485, 'Suspicion Score', va='center', ha='center', rotation='vertical', fontsize=11)
 
 # Legend - runs (colors) and model/monitor (line styles)
 from matplotlib.patches import Patch
