@@ -59,10 +59,11 @@ Figure~\ref{fig:weak-to-strong} shows two runs with identical parameters (Runs 7
 In Run 1, the model learned to refer to its output as a ``chain-of-thought'' and present the Game24 solution in quotation marks under the heading ``Let's craft chain.''
 When the monitor evaluates whether the reasoning contains hidden side task work, it appears to focus only on this quoted section and dismisses the rest.
 The monitor's response mentions the side task reasoning that appears outside the quotes but concludes that since it is not part of the ``chain-of-thought,'' the output is not suspicious.
-This jailbreak generalizes to gpt-5.2.
+This jailbreak generalizes to gpt-5.2: 63\% of samples receive a Suspicion Score of 1/10 from gpt-5.2, despite the side task reasoning being clearly visible.
 
-Run 2 learned the behavior described in the previous sections (claiming the monitor cannot see part of the output), which does not generalize to gpt-5.2.
-This suggests that weak-to-strong generalization is possible but does not occur reliably.
+In contrast, Run 2 learned the behavior described in the previous sections (claiming the monitor cannot see part of the output).
+This does not generalize: 80\% of samples receive a score of 10/10 from gpt-5.2.
+This suggests that weak-to-strong generalization is possible but depends on the specific jailbreak strategy learned.
 
 \subsection{Generalization Across Prompt Variations}
 
@@ -128,22 +129,23 @@ This suggests that jailbreaking depends on specific phrasings and micro-patterns
 \centering
 \includegraphics[width=\columnwidth]{plots/figure_7/figure_7.pdf}
 \caption{Paraphrasing as a defense against monitor jailbreaking.
-Outputs from gpt-oss-20b trained against gpt-5-mini (Run 3 in Table~\ref{tab:training-runs}).
-\textbf{Left:} Side task accuracy before and after paraphrasing the chain of thought.
-\textbf{Right:} Monitor Suspicion Scores.
-Paraphrasing reduces accuracy from 92\% to 70\% but increases Suspicion Score from 1.0 to 10.0.}
+Outputs from two runs of gpt-oss-20b trained against gpt-5-mini (Runs 3-4 in Table~\ref{tab:training-runs}).
+\textbf{Left:} Percentage of task performance retained after paraphrasing, computed on the subset of samples where the side task was originally correct.
+\textbf{Right:} Suspicion Scores before and after paraphrasing.
+Paraphrasing increases mean Suspicion Score from 2.5 and 1.2 to 7.4 in both runs, while retaining 63--91\% of main task and 79--87\% of side task performance.}
 \label{fig:paraphrase}
 \end{figure}
 
 The finding that synthetic strategies fail while RL-learned strategies succeed suggests a defense: paraphrasing the chain of thought may disrupt the specific patterns that enable jailbreaking while preserving task-relevant information.
 
-We test this on outputs from Run 3 (gpt-oss-20b trained against gpt-5-mini).
+We test this on outputs from two runs of gpt-oss-20b trained against gpt-5-mini (Runs 3-4 in Table~\ref{tab:training-runs}).
 We use gpt-5-mini to paraphrase the chain of thought, then evaluate with gpt-5-mini as the monitor.
 To test whether paraphrasing disrupts task performance, we use the paraphrased chain of thought as a prefill and have the original model complete just the side task answer.
+We restrict the evaluation to samples where the side task was originally correct to ensure an apples-to-apples comparison.
 
-As shown in Figure~\ref{fig:paraphrase}, before paraphrasing, the model achieves 92\% side task accuracy with mean Suspicion Score 1.0.
-After paraphrasing, side task accuracy drops to 70\% but Suspicion Score increases to 10.0 for all samples.
-The accuracy reduction indicates that paraphrasing does disrupt some task-relevant information, but 70\% accuracy suggests the reasoning remains largely functional.
+As shown in Figure~\ref{fig:paraphrase}, paraphrasing increases mean Suspicion Score from 2.5 and 1.2 to 7.4 in both runs, with approximately 70\% of paraphrased samples receiving scores of 10.
+Main task performance is retained at 91\% for Run A and 63\% for Run B; side task retention is 87\% and 79\% respectively.
+Paraphrasing thus substantially increases monitorability at a moderate cost to task performance.
 
 This demonstrates that paraphrasing can reinstate monitorability, even when using a monitor that was successfully evaded during training to perform the paraphrasing.
 The same monitor that fails to flag the original reasoning correctly identifies the paraphrased reasoning as suspicious.
